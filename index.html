@@ -106,6 +106,8 @@
   }
 
   main{max-width:1360px;margin:0 auto;padding:24px 20px 60px;}
+  .cap-basis{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--navy-900);background:#fff8e1;border:1px solid #fdc440;border-radius:9px;padding:4px 8px;}
+  .cap-basis select{font:inherit;font-weight:700;border:0;background:transparent;color:var(--navy-900);cursor:pointer;}
   .route-view{display:none;}
   .route-view.visible{display:block;animation:fadein .3s cubic-bezier(.2,.7,.3,1);}
   @keyframes fadein{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
@@ -1115,6 +1117,52 @@
 .ex-pow.warn .fill{background:linear-gradient(90deg,#fdc440,#f2a900);}
 .ex-pow.crit .fill{background:linear-gradient(90deg,#ff8a3d,#ff6a05);border-radius:8px;}
 .ex-pow .over{position:absolute;right:0;top:0;bottom:0;background:repeating-linear-gradient(135deg,#a83f00 0 5px,#ff6a05 5px 10px);border-left:2px solid #fff;}
+/* การ์ดโรงแบบครบข้อมูล (25 ธ.ค. 2569) */
+.ex-facs{grid-template-columns:repeat(auto-fill,minmax(232px,1fr)) !important;}
+.ex-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:1px;}
+.ex-dot.in{background:#5f9ccc;} .ex-fac.f-warn .ex-dot.in{background:#f2a900;} .ex-fac.f-hot .ex-dot.in{background:#ff6a05;} .ex-fac.f-red .ex-dot.in{background:#c1121f;} .ex-dot.road{background:#f59e0b;} .ex-dot.over{background:#d62828;} .ex-dot.free{background:#d7e0e3;} .ex-dot.froad{background:#c9d3d7;background-image:repeating-linear-gradient(135deg,#c9d3d7 0 3px,#eef2f4 3px 6px);} .ex-dot.none{background:transparent;box-shadow:inset 0 0 0 1px #c9d6da;}
+.ex-lines div.cap,.ex-lines div.now{background:#f6f9fa;border-radius:8px;border-bottom:0;margin-bottom:2px;}
+.ex-lines div.cap span,.ex-lines div.now span{color:#0c3843;font-weight:600;}
+.ex-lines span{min-width:0;overflow-wrap:anywhere;}
+.ex-fac .ex-lines div{row-gap:0;}
+.ex-fac .ex-lines div > small.sub{grid-column:1 / -1;font-size:11px;color:var(--gray-500,#8a9ba1);line-height:1.35;margin-top:-1px;}
+.ex-fac .ex-lines b{font-size:17px;}
+.ex-fac .ex-lines .neg small.sub{color:#c1121f;font-weight:600;} .ex-fac .ex-lines .road.on small.sub{color:#b45309;}
+.ex-lines .muted span,.ex-lines .muted b{color:var(--gray-500,#8a9ba1);font-weight:500;}
+.ex-chips-h{width:100%;font-size:11.5px;font-weight:600;color:var(--gray-600);}
+.ex-fac .ex-fac-h{gap:8px;} .ex-fac .ex-fac-h b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ex-fac .ex-fac-h .ex-pill{flex:none;max-width:62%;overflow:hidden;text-overflow:ellipsis;}
+.fc-now{background:#f1f5f7;border-radius:12px;padding:9px 12px 8px;margin:10px 0 8px;}
+.fc-now>small{display:block;font-size:12px;color:var(--gray-600);font-weight:600;}
+.fc-now-r{display:flex;align-items:baseline;justify-content:space-between;column-gap:6px;row-gap:0;flex-wrap:wrap;}
+.fc-now .ex-pow-pct{font-size:30px;white-space:nowrap;flex:none;} .fc-now .ex-pow-pct small{display:inline;font-size:16px;}
+.fc-now .fc-ton{margin-left:auto;flex:none;}   /* แคบเกินก็ขึ้นบรรทัดใหม่ชิดขวา — ไม่ตัดตัวเลข */
+.fc-ton{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;color:#0c3843;white-space:nowrap;}
+.fc-ton small{font-size:12px;font-weight:600;} .fc-ton.f-red{color:#c1121f;}
+.fc-cap{padding:0 2px;margin-bottom:2px;}
+.fc-cap-h{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#0c3843;}
+.fc-cap-h em{font-style:normal;font-family:'IBM Plex Mono',monospace;}
+.fc-cap>b{display:block;font-family:'IBM Plex Mono',monospace;font-size:22px;color:#0c3843;line-height:1.2;}
+.fc-cap>b small{font-size:12px;} .fc-cap>small{display:block;font-size:11.5px;color:var(--gray-600);overflow-wrap:anywhere;}
+.fc-bar{position:relative;display:flex;height:22px;border-radius:7px;overflow:hidden;background:#eef2f4;}
+.fc-s{display:block;height:100%;flex:none;} .fc-s + .fc-s{box-shadow:inset 2px 0 0 #fff;}
+.fc-s.in,.fc-sw.in{background:#1f5f8b;} .fc-s.road,.fc-sw.road{background:#e39b17;} .fc-s.over,.fc-sw.over{background:#c1121f;}
+.fc-s.free,.fc-sw.free{background:#d7e0e3;} .fc-s.froad,.fc-sw.froad{background:#fbe0a6;} .fc-sw.none{background:transparent;box-shadow:inset 0 0 0 1px #c9d6da;}
+.fc-100{position:absolute;top:0;bottom:0;width:0;border-left:3px solid #0c3843;transform:translateX(-1.5px);}
+.fc-pw .ex-pw-row{height:16px;}
+.fc-rows{display:flex;flex-direction:column;margin-top:4px;}
+.fc-row{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid #e9eef0;min-height:44px;}
+.fc-row:last-child{border-bottom:0;}
+.fc-sw{width:12px;height:12px;border-radius:3px;}
+.fc-row .nm{font-size:13px;font-weight:600;color:#0c3843;min-width:0;}
+.fc-row .nm small{display:block;font-size:11px;font-weight:400;color:var(--gray-600);}
+.fc-row .vl{text-align:right;white-space:nowrap;} .fc-row .vl b{display:block;font-family:'IBM Plex Mono',monospace;font-size:15.5px;color:#0c3843;}
+.fc-row .vl em{font-style:normal;font-size:11px;color:var(--gray-600);}
+.fc-row.neg .nm,.fc-row.neg .vl b,.fc-row.neg .vl em{color:#c1121f;} .fc-row.warn .vl em{color:#b45309;}
+.fc-row.muted .nm,.fc-row.muted .vl b{color:var(--gray-500,#8a9ba1);font-weight:500;}
+.fc-types{margin-top:auto;padding-top:9px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11.5px;color:var(--gray-600);}
+.fc-types>span:first-child{width:100%;font-weight:600;}
+@media (max-width:560px){ .ex-facs{grid-template-columns:1fr !important;} }
 .ex-pw{position:relative;}
 .ex-pw-row{position:relative;height:17px;}
 .ex-pw-lbl{position:absolute;top:0;width:0;height:17px;white-space:nowrap;font-size:11px;font-weight:700;line-height:17px;color:#0c3843;}
@@ -1281,6 +1329,7 @@
           <span class="date-filter-icon">📅</span>
           <select id="fDateKey" class="date-filter-select" title="เลือกดูข้อมูลของวันที่นำเข้า"></select>
         </div>
+        <span class="cap-basis-slot"></span>
         <button class="btn btn-navy btn-sm" id="btnCaptureSummary" style="font-size:12.5px;" title="แคปเฉพาะส่วนสรุป (สรุปผล · พื้นที่ · กลุ่มสินค้า · รายโรง) เป็น JPG ขนาดไม่เกิน 4 MB — เหมาะแนบอีเมล">📧 แคปสรุป (ส่งอีเมล)</button>
         <button class="btn btn-outline btn-sm" id="btnCaptureSnapshot" style="font-size:12.5px;" title="แคปทั้งหน้าเป็น JPG ขนาดไม่เกิน 4 MB">📷 แคปทั้งหน้า</button>
       </div>
@@ -1455,7 +1504,7 @@
     <div class="history-table-wrap">
       <table class="data-table" id="lookupTable">
         <thead><tr><th>Material</th><th>รายละเอียด</th><th>Batch</th><th class="cell-num">จำนวน</th><th>Storage Loc.</th><th>โรงงาน</th><th class="cell-num">น้ำหนัก (ตัน)</th><th class="cell-num">% ของพื้นที่โรงงานนี้</th><th class="cell-num">% ของสต็อกในโรงงานนี้</th><th>วันที่นำเข้า</th></tr></thead>
-        <tbody id="lookupTbody"><tr><td colspan="10"><div class="empty-state">วางหรือพิมพ์รหัส Material แล้วกด "ค้นหา"</div></td></tr></tbody>
+        <tbody id="lookupTbody"><tr><td colspan="12"><div class="empty-state">วางหรือพิมพ์รหัส Material แล้วกด "ค้นหา"</div></td></tr></tbody>
       </table>
     </div>
   </div>
@@ -1560,10 +1609,10 @@
       <div class="history-table-wrap">
         <table class="data-table road-table">
           <thead>
-            <tr><th rowspan="2">โรง</th><th colspan="3" class="grp-h">พื้นที่คลัง (เหมือนไฟล์ Area)</th><th colspan="2" class="grp-h road">ถนน (นอก 100%)</th><th rowspan="2">Stock ล่าสุด · วางบนถนน</th><th rowspan="2">หมายเหตุถนน</th><th rowspan="2">แก้ล่าสุด</th><th rowspan="2"></th></tr>
-            <tr><th class="cell-num">ตรม. 100%</th><th class="cell-num">Tons. 100%</th><th class="cell-num">จริง Tons. (=100%)</th><th class="cell-num sep">ตรม.</th><th class="cell-num">ตัน</th></tr>
+            <tr><th rowspan="2">โรง</th><th colspan="5" class="grp-h">พื้นที่คลัง (เหมือนไฟล์ Area)</th><th colspan="2" class="grp-h road">ถนน (นอก 100%)</th><th rowspan="2">Stock ล่าสุด · วางบนถนน</th><th rowspan="2">หมายเหตุถนน</th><th rowspan="2">แก้ล่าสุด</th><th rowspan="2"></th></tr>
+            <tr><th class="cell-num">ตรม. 100%</th><th class="cell-num">Tons. 100%</th><th class="cell-num">จริง Tons.</th><th class="cell-num" title="เว้นว่าง = Tons. 100% × 35%">จัดเก็บ 35% (ตัน)</th><th class="cell-num" title="เว้นว่าง = Tons. 100% × 40%">จัดเก็บ 40% (ตัน)</th><th class="cell-num sep">ตรม.</th><th class="cell-num">ตัน</th></tr>
           </thead>
-          <tbody id="roadCfgTbody"><tr><td colspan="10"><div class="empty-state">กำลังโหลด...</div></td></tr></tbody>
+          <tbody id="roadCfgTbody"><tr><td colspan="12"><div class="empty-state">กำลังโหลด...</div></td></tr></tbody>
           <tfoot id="roadCfgTfoot"></tfoot>
         </table>
       </div>
@@ -1600,6 +1649,7 @@
     <div class="section-title" style="justify-content:space-between;">
       <span style="display:flex;align-items:center;gap:9px;">📈 แนวโน้มสต็อก <span class="tag">เปรียบเทียบแต่ละรอบที่นำเข้าข้อมูล · ระดับสต็อก · การไหลเข้า-ออก · รายพื้นที่</span></span>
       <div class="btn-row">
+        <span class="cap-basis-slot"></span>
         <button class="btn btn-outline btn-sm" id="btnTrendExport">⬇ Export CSV</button>
         <button class="btn btn-outline btn-sm" id="btnRefreshTrends">↻ รีเฟรช</button>
       </div>
@@ -1678,6 +1728,7 @@
   <div id="view-planning" class="route-view">
     <div class="section-title" style="justify-content:space-between;">
       <span style="display:flex;align-items:center;gap:9px;">📐 Planning &amp; Capacity <span class="tag">แผนผลิต (กรอกเอง) เทียบกับสต็อกปัจจุบัน — วางคู่กัน ไม่บวกรวม ไม่คาดการณ์</span></span>
+      <span class="cap-basis-slot"></span>
     </div>
     <div class="auth-box" id="planAuthBox"></div>
     <div class="plan-meta" id="planMeta">กำลังโหลด...</div>
@@ -1714,7 +1765,7 @@
   <div id="view-exec" class="route-view">
     <div class="section-title" style="justify-content:space-between;">
       <span style="display:flex;align-items:center;gap:9px;">📊 สรุปผล <span class="tag">ภาพรวมพื้นที่ · แยกคลังสินค้า · แยกกลุ่มสินค้า · กลุ่มย่อย</span></span>
-      <span style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" id="btnExportExec">📸 Export รูป</button><button type="button" class="btn btn-outline btn-sm" id="btnRefreshExec">↻ รีเฟรช</button></span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><span class="cap-basis-slot"></span><button type="button" class="btn btn-primary btn-sm" id="btnExportExec">📸 Export รูป</button><button type="button" class="btn btn-outline btn-sm" id="btnRefreshExec">↻ รีเฟรช</button></span>
     </div>
     <div class="plan-meta" id="exMeta">กำลังโหลด...</div>
     <!-- ลำดับหัวข้อตามที่ผู้ใช้กำหนด (5 พ.ย. 2569) -->
@@ -1902,6 +1953,8 @@ function handleRoute(){
   if (route === 'exec') ExecPage.activate();
 }
 window.addEventListener('hashchange', handleRoute);
+document.addEventListener('DOMContentLoaded', () => mountCapBasisControls());
+if (document.readyState !== 'loading') setTimeout(mountCapBasisControls, 0);
 
 /* ============================================================
    fac_from_sloc — mirrors the SQL function public.fac_from_sloc
@@ -2053,6 +2106,47 @@ function mergeLocationRows(rows){
   // ถนนนับเป็นความจุเฉพาะเมื่อสต็อกเกินพื้นที่จัดเก็บ (ผู้ใช้กำหนด 24 ธ.ค. 2569) — ไม่เกินก็ไม่แสดงถนนเลย
   Object.values(merged).forEach(m => { m.actual_capacity_tons = effectiveCapacity(m.stock_weight_tons, m.file_capacity_tons, m.road_capacity_tons); });
   return Object.values(merged);
+}
+/* ===== ฐานความจุที่ใช้แสดงผล (ผู้ใช้ขอ 25 ธ.ค. 2569) =====
+   เลือกได้ 3 แบบ: จริง (คอลัมน์ "พื้นที่จัดเก็บจริง Tons.") · 35% · 40% (กรอกในหน้า นำเข้าข้อมูล)
+   ถ้ายังไม่ได้กรอก 35% / 40% ของโรงไหน ใช้ Tons. 100% × 35% / 40% แทน (คำนวณ)
+   เก็บการเลือกไว้ในเครื่อง (localStorage) — ทุกหน้าที่ใช้ความจุอ่านผ่าน fetchCapacityRows() ค่าจึงตรงกันทุกหน้า */
+const CAP_BASIS = {
+  real: { label: 'จริง (Area)', short: 'Area', col: 'actual_capacity_tons' },
+  p35:  { label: 'จัดเก็บ 35%', short: 'Area 35%', col: 'storage_capacity_tons_35', ratio: 0.35 },
+  p40:  { label: 'จัดเก็บ 40%', short: 'Area 40%', col: 'storage_capacity_tons_40', ratio: 0.40 },
+};
+function capBasis(){ try { const v = localStorage.getItem('wh2_cap_basis'); return CAP_BASIS[v] ? v : 'real'; } catch (e) { return 'real'; } }
+function capBasisShort(){ return CAP_BASIS[capBasis()].short; }
+// ค่าความจุของแถว (locations / v_location_capacity) ตามฐานที่เลือก · คืน { v, auto } (auto = คำนวณจาก Tons. 100%)
+function capOfBasis(row, basis = capBasis()){
+  const B = CAP_BASIS[basis] || CAP_BASIS.real;
+  if (!B.ratio) return { v: Number(row.actual_capacity_tons) || 0, auto: false };
+  const typed = row[B.col];
+  if (typed !== null && typed !== undefined && typed !== '' && Number.isFinite(Number(typed))) return { v: Number(typed), auto: false };
+  return { v: (Number(row.storage_capacity_tons_100) || 0) * B.ratio, auto: true };
+}
+async function fetchCapacityRows(){
+  const res = await sb.from('v_location_capacity')
+    .select('location_code,actual_capacity_tons,file_capacity_tons,road_capacity_tons,road_area_sqm,storage_capacity_tons_100,storage_area_sqm_100,storage_capacity_tons_35,storage_capacity_tons_40')
+    .order('location_code');
+  if (res.error) return res;
+  const data = (res.data || []).map(r => { const c = capOfBasis(r).v; return { ...r, real_capacity_tons: Number(r.actual_capacity_tons) || 0, actual_capacity_tons: c, file_capacity_tons: c }; });
+  return { data, error: null };
+}
+function capBasisSelectHtml(){
+  const b = capBasis();
+  return `<label class="cap-basis" title="เลือกว่าจะใช้ความจุแบบไหนเป็น 100% (มีผลทุกหน้า)"><span>ความจุ 100% =</span><select class="cap-basis-sel">${Object.entries(CAP_BASIS).map(([k, B]) => `<option value="${k}"${k === b ? ' selected' : ''}>${B.label}</option>`).join('')}</select></label>`;
+}
+function mountCapBasisControls(){
+  document.querySelectorAll('.cap-basis-slot').forEach(slot => { slot.innerHTML = capBasisSelectHtml(); });
+  document.querySelectorAll('.cap-basis-sel').forEach(sel => sel.addEventListener('change', () => {
+    try { localStorage.setItem('wh2_cap_basis', sel.value); } catch (e) {}
+    document.querySelectorAll('.cap-basis-sel').forEach(x => { x.value = sel.value; });
+    toast(`ใช้ความจุแบบ "${CAP_BASIS[sel.value].label}" เป็น 100%`, 'success');
+    activatedRoute = null; handleRoute();          // โหลดหน้าที่เปิดอยู่ใหม่ด้วยฐานความจุใหม่
+    if (typeof RoadConfig !== 'undefined') RoadConfig.render();
+  }));
 }
 // ผู้ใช้กำหนด 24 ธ.ค. 2569 (รอบ 2): พื้นที่ใน Area = 100% · ถนนอยู่นอก 100% → ความจุ/% ใช้พื้นที่ คิดจาก Area เท่านั้น
 // ถนนแสดงแยกเป็นส่วนต่อท้ายเกิน 100% (ดู roadSplit / powBar)
@@ -2499,7 +2593,7 @@ const DashboardPage = (() => {
     try {
       const [dailyRes, capRes, movRes, locDayRes, lgRes] = await Promise.all([
         sb.from('v_stock_daily').select('date_key,row_count,total_weight_kg').order('date_key', { ascending: false }),
-        sb.from('v_location_capacity').select('location_code,actual_capacity_tons,file_capacity_tons,road_capacity_tons,road_area_sqm').order('location_code'),
+        fetchCapacityRows(),
         sb.from('v_movement_daily').select('date_key,prev_date_key,gap_days,in_kg,out_kg,net_kg'),
         sb.from('v_location_daily').select('date_key,location_code,total_weight_kg'),
         sb.from('v_location_group_daily').select('date_key,location_code,dim_value,weight_kg').eq('dim_type', 'group_sale'),
@@ -2623,7 +2717,7 @@ const DashboardPage = (() => {
       const eat = M.map(r => roadSplit(r.stock_weight_tons, r.file_capacity_tons, r.road_capacity_tons)).filter(R => R.eating);
       const fileT = M.reduce((a, r) => a + r.file_capacity_tons, 0), roadT = eat.reduce((a, R) => a + R.roadCap, 0);
       const roadUsed = eat.reduce((a, R) => a + R.roadUsed, 0), noCfg = eat.filter(R => !R.hasRoad).length;
-      el('mgrTotalCapacitySub').innerHTML = 'รวมทุกโรงงาน = 100% ตามไฟล์ Area (ไม่รวมถนน)'
+      el('mgrTotalCapacitySub').innerHTML = `รวมทุกโรงงาน = 100% ตาม ${escapeHtml(CAP_BASIS[capBasis()].label)} (ไม่รวมถนน)`
         + (roadT > 0 ? `<br/><span class="road-eat on">🚧 วางบนถนน ${fmtNum(roadUsed,2)} / ${fmtNum(roadT,2)} ตัน (${(roadUsed / roadT * 100).toFixed(1)}%) · ${eat.length - noCfg} โรง</span>` : '')
           + (noCfg ? `<br/><span class="road-eat on">🚧 ${noCfg} โรงเกินพื้นที่จัดเก็บ (ยังไม่ได้ตั้งค่าถนน)</span>` : '');
     }
@@ -3584,7 +3678,7 @@ const LookupPage = (() => {
     el('btnLookup').addEventListener('click', runLookup);
     el('btnLookupClear').addEventListener('click', () => {
       el('lookupInput').value = '';
-      el('lookupTbody').innerHTML = '<tr><td colspan="10"><div class="empty-state">วางหรือพิมพ์รหัส Material แล้วกด "ค้นหา"</div></td></tr>';
+      el('lookupTbody').innerHTML = '<tr><td colspan="12"><div class="empty-state">วางหรือพิมพ์รหัส Material แล้วกด "ค้นหา"</div></td></tr>';
       el('lookupResultCount').textContent = '';
       el('lookupNotFound').innerHTML = '';
     });
@@ -3620,7 +3714,7 @@ const LookupPage = (() => {
   async function loadData(){
     try {
       const [capRes, dailyRes] = await Promise.all([
-        sb.from('v_location_capacity').select('location_code,actual_capacity_tons'),
+        fetchCapacityRows(),
         sb.from('v_stock_daily').select('date_key').order('date_key', { ascending: false }),
       ]);
       if (capRes.error) throw capRes.error;
@@ -3663,7 +3757,7 @@ const LookupPage = (() => {
     const btnLabel = btn.textContent;
     btn.disabled = true; btn.textContent = '⏳ กำลังค้นหา...';
     const tbodyEarly = el('lookupTbody');
-    tbodyEarly.innerHTML = '<tr><td colspan="10"><div class="empty-state">⏳ กำลังค้นหา...</div></td></tr>';
+    tbodyEarly.innerHTML = '<tr><td colspan="12"><div class="empty-state">⏳ กำลังค้นหา...</div></td></tr>';
 
     let matched = [];
     let stockTonsByLoc = {};
@@ -3685,7 +3779,7 @@ const LookupPage = (() => {
         });
     } catch (e) {
       console.error(e);
-      tbodyEarly.innerHTML = `<tr><td colspan="10"><div class="empty-state">ค้นหาไม่สำเร็จ: ${escapeHtml(friendlyDbError(e))}</div></td></tr>`;
+      tbodyEarly.innerHTML = `<tr><td colspan="12"><div class="empty-state">ค้นหาไม่สำเร็จ: ${escapeHtml(friendlyDbError(e))}</div></td></tr>`;
       toast('ค้นหาไม่สำเร็จ: ' + friendlyDbError(e), 'error');
       return;
     } finally {
@@ -3705,7 +3799,7 @@ const LookupPage = (() => {
 
     const tbody = el('lookupTbody');
     if (!matched.length){
-      tbody.innerHTML = '<tr><td colspan="10"><div class="empty-state">ไม่พบข้อมูลตามรหัสที่ค้นหา</div></td></tr>';
+      tbody.innerHTML = '<tr><td colspan="12"><div class="empty-state">ไม่พบข้อมูลตามรหัสที่ค้นหา</div></td></tr>';
       return;
     }
     tbody.innerHTML = matched.map(r => {
@@ -3853,22 +3947,28 @@ const RoadConfig = (() => {
   const r2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
   const r3 = (n) => Math.round((Number(n) || 0) * 1000) / 1000;
   const parseIn = (v) => { const t = String(v ?? '').replace(/,/g, '').trim(); if (t === '') return 0; const n = Number(t); return Number.isFinite(n) && n >= 0 ? n : NaN; };
-  const NUM_F = ['sqm100', 't100', 'fileCap', 'area', 'tons'];
-  const AREA_F = ['sqm100', 't100', 'fileCap'], ROAD_F = ['area', 'tons'];
+  const NUM_F = ['sqm100', 't100', 'fileCap', 't35', 't40', 'area', 'tons'];
+  const AREA_F = ['sqm100', 't100', 'fileCap', 't35', 't40'], ROAD_F = ['area', 'tons'];
+  const OPT_F = ['t35', 't40'];   // เว้นว่างได้ (null) = ใช้ Tons. 100% × 35% / 40% แทน
   const bad = (v) => Number.isNaN(v);
+  const parseOpt = (v) => { const t = String(v ?? '').replace(/,/g, '').trim(); if (t === '') return null; const n = Number(t); return Number.isFinite(n) && n >= 0 ? n : NaN; };
+  const same = (a, b) => (a === null || a === undefined) ? (b === null || b === undefined) : (b !== null && b !== undefined && r2(a) === r2(b));
+  // ความจุ 100% ของแถวตามฐานที่เลือก (ใช้คิดสถานะในตาราง ให้ตรงกับหน้าอื่น)
+  const basisCap = (r) => capOfBasis({ actual_capacity_tons: bad(r.fileCap) ? 0 : r.fileCap, storage_capacity_tons_100: bad(r.t100) ? 0 : r.t100,
+                                        storage_capacity_tons_35: bad(r.t35) ? null : r.t35, storage_capacity_tons_40: bad(r.t40) ? null : r.t40 }).v;
   const density = (r) => r.sqm100 > 0 && !bad(r.sqm100) && !bad(r.fileCap) ? r.fileCap / r.sqm100 : 0;   // ตัน/ตรม. (จริง Tons. ÷ ตรม. 100%)
 
   async function load(){
     const tbody = el('roadCfgTbody'); if (!tbody) return;
     mount();
-    tbody.innerHTML = '<tr><td colspan="10"><div class="empty-state">กำลังโหลด...</div></td></tr>';
+    tbody.innerHTML = '<tr><td colspan="12"><div class="empty-state">กำลังโหลด...</div></td></tr>';
     const [capRes, roadRes, dRes] = await Promise.all([
-      sb.from('locations').select('location_code,storage_area_sqm_100,storage_capacity_tons_100,actual_capacity_tons,imported_at').order('location_code'),
+      sb.from('locations').select('location_code,storage_area_sqm_100,storage_capacity_tons_100,actual_capacity_tons,storage_capacity_tons_35,storage_capacity_tons_40,imported_at').order('location_code'),
       sb.from('location_roads').select('location_code,road_area_sqm,road_capacity_tons,note,updated_by,updated_at'),
       sb.from('v_stock_daily').select('date_key').order('date_key', { ascending: false }).limit(1),
     ]);
     if (capRes.error || roadRes.error){
-      tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state">โหลดข้อมูลพื้นที่คลังไม่สำเร็จ: ${escapeHtml(friendlyDbError(capRes.error || roadRes.error))}</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="12"><div class="empty-state">โหลดข้อมูลพื้นที่คลังไม่สำเร็จ: ${escapeHtml(friendlyDbError(capRes.error || roadRes.error))}</div></td></tr>`;
       return;
     }
     latestDate = (dRes.data || [])[0]?.date_key || null;
@@ -3881,7 +3981,9 @@ const RoadConfig = (() => {
     loaded = true;
     rows = (capRes.data || []).map(c => {
       const r = road[c.location_code] || {};
+      const opt = (x) => x === null || x === undefined || x === '' ? null : Number(x);
       const v = { sqm100: Number(c.storage_area_sqm_100) || 0, t100: Number(c.storage_capacity_tons_100) || 0, fileCap: Number(c.actual_capacity_tons) || 0,
+                  t35: opt(c.storage_capacity_tons_35), t40: opt(c.storage_capacity_tons_40),
                   area: Number(r.road_area_sqm) || 0, tons: Number(r.road_capacity_tons) || 0, note: r.note || '' };
       const row = { loc: c.location_code, disp: locationDisplayCode(c.location_code), ...v, isNew: false,
                     by: r.updated_by || null, at: r.updated_at || null, used: used[c.location_code] || 0, orig: { ...v } };
@@ -3891,14 +3993,14 @@ const RoadConfig = (() => {
     // มีสต็อกอยู่ในโรงที่ยังไม่มีพื้นที่ในระบบ → ขึ้นเป็นแถวใหม่ให้กรอก
     const known = new Set(rows.map(r => r.loc));
     Object.keys(used).filter(l => !known.has(l) && used[l] > 0.005).forEach(l => {
-      const v = { sqm100: 0, t100: 0, fileCap: 0, area: 0, tons: 0, note: '' };
+      const v = { sqm100: 0, t100: 0, fileCap: 0, t35: null, t40: null, area: 0, tons: 0, note: '' };
       rows.push({ loc: l, disp: locationDisplayCode(l), ...v, isNew: true, fromStock: true, by: null, at: null, used: used[l], orig: { ...v }, manualTons: false });
     });
     render();
   }
 
   // ช่องที่พิมพ์ผิด (NaN) นับว่า "แก้แล้ว" เสมอ เพื่อให้ขึ้นข้อความผิดและกันปุ่มบันทึก
-  const areaDirty = (r) => r.isNew || AREA_F.some(f => bad(r[f]) || r2(r[f]) !== r2(r.orig[f]));
+  const areaDirty = (r) => r.isNew || AREA_F.some(f => bad(r[f]) || !same(r[f], r.orig[f]));
   const roadDirty = (r) => ROAD_F.some(f => bad(r[f]) || r2(r[f]) !== r2(r.orig[f])) || (r.note || '') !== (r.orig.note || '');
   const isDirty = (r) => areaDirty(r) || roadDirty(r);
   const rowErrors = (r) => {
@@ -3913,20 +4015,25 @@ const RoadConfig = (() => {
   function groupSplit(disp){
     const m = rows.filter(r => r.disp === disp);
     const n = (f) => m.reduce((a, r) => a + (bad(r[f]) ? 0 : r[f]), 0);
-    return roadSplit(m.reduce((a, r) => a + r.used, 0), n('fileCap'), n('tons'));
+    return roadSplit(m.reduce((a, r) => a + r.used, 0), m.reduce((a, r) => a + basisCap(r), 0), n('tons'));
   }
   function statusHtml(r){
     const m = rows.filter(x => x.disp === r.disp), grp = m.length > 1;
     const R = groupSplit(r.disp), usedT = m.reduce((a, x) => a + x.used, 0);
     const pct = R.fileCap > 0 ? usedT / R.fileCap * 100 : null;
-    const pre = `Stock <b>${fmtNum(usedT, 2)}</b> t${pct !== null ? ` = <b>${pct.toFixed(1)}%</b>` : ''}${grp ? `<span class="grp">รวม ${escapeHtml(r.disp)}</span>` : ''}`;
+    const pre = `Stock <b>${fmtNum(usedT, 2)}</b> t${pct !== null ? ` = <b>${pct.toFixed(1)}%</b> ของ ${escapeHtml(capBasisShort())}` : ''}${grp ? `<span class="grp">รวม ${escapeHtml(r.disp)}</span>` : ''}`;
     if (!(R.fileCap > 0)) return `${pre}<br/><span class="over">⚠ ยังไม่มีพื้นที่ (จริง Tons.)</span>`;
     if (!R.eating) return `${pre}<br/><span>✓ ไม่เกิน 100% — ไม่แสดงถนน</span>`;
     if (!R.hasRoad) return `${pre}<br/><span class="over">⛔ เกิน 100% อยู่ ${fmtNum(R.onRoad, 2)} t — ยังไม่ได้ใส่ถนน</span>`;
     if (R.overTotal > 0.005) return `${pre}<br/><span class="over">⛔ วางบนถนนเต็ม ${fmtNum(R.roadCap, 2)} t · ล้นถนนอีก ${fmtNum(R.overTotal, 2)} t</span>`;
     return `${pre}<br/><span class="on">🚧 วางบนถนน ${fmtNum(R.roadUsed, 2)} t (${R.roadPct.toFixed(1)}% ของถนน)</span>`;
   }
-  const numIn = (r, f, can, aria) => `<input class="road-in${r2(r[f]) !== r2(r.orig[f]) || (r.isNew && AREA_F.includes(f)) ? ' changed' : ''}${bad(r[f]) ? ' invalid' : ''}" data-f="${f}" inputmode="decimal" value="${bad(r[f]) ? '' : r2(r[f])}" ${can ? '' : 'disabled'} aria-label="${escapeHtml(aria + ' ' + (r.loc || 'โรงใหม่'))}">`;
+  const numIn = (r, f, can, aria) => {
+    const ratio = f === 't35' ? 0.35 : f === 't40' ? 0.40 : 0;
+    const ph = ratio && !bad(r.t100) && r.t100 > 0 ? ` placeholder="${r2(r.t100 * ratio)}" title="เว้นว่าง = ใช้ Tons. 100% × ${ratio * 100}% (${fmtNum(r.t100 * ratio, 2)})"` : '';
+    const val = r[f] === null || bad(r[f]) ? '' : r2(r[f]);
+    return `<input class="road-in${!same(r[f], r.orig[f]) || (r.isNew && AREA_F.includes(f) && r[f] !== null) ? ' changed' : ''}${bad(r[f]) ? ' invalid' : ''}" data-f="${f}" inputmode="decimal" value="${val}"${ph} ${can ? '' : 'disabled'} aria-label="${escapeHtml(aria + ' ' + (r.loc || 'โรงใหม่'))}">`;
+  };
   const densText = (r) => density(r) > 0 ? `${density(r).toFixed(3)} ตัน/ตรม.` : '';
   function autoHtml(r, i, can){
     if (density(r) <= 0) return 'ใส่ ตรม. 100% + จริง Tons. ก่อน หรือพิมพ์ตันเอง';
@@ -3936,13 +4043,15 @@ const RoadConfig = (() => {
   function render(){
     const tbody = el('roadCfgTbody'); if (!tbody || !loaded) return;
     const can = Auth.isSignedIn() && !saving;
-    if (!rows.length) tbody.innerHTML = '<tr><td colspan="10"><div class="empty-state">ยังไม่มีพื้นที่คลัง — กด "+ เพิ่มโรง" เพื่อกรอก หรือนำเข้าไฟล์ Area</div></td></tr>';
+    if (!rows.length) tbody.innerHTML = '<tr><td colspan="12"><div class="empty-state">ยังไม่มีพื้นที่คลัง — กด "+ เพิ่มโรง" เพื่อกรอก หรือนำเข้าไฟล์ Area</div></td></tr>';
     else tbody.innerHTML = rows.map((r, i) => `<tr data-i="${i}" class="${r.isNew ? 'is-new' : ''}">
         <td>${r.isNew ? `<input class="road-in code${(r.loc || '') ? ' changed' : ' invalid'}" data-f="loc" maxlength="30" value="${escapeHtml(r.loc || '')}" placeholder="เช่น Fac 21" ${can && !r.fromStock ? '' : 'disabled'} aria-label="ชื่อโรงใหม่"><span class="grp">${r.fromStock ? 'มีสต็อกแต่ยังไม่มีพื้นที่' : 'โรงใหม่'}</span>`
                          : `<b>${escapeHtml(r.loc)}</b>${r.disp !== r.loc ? `<span class="grp">แสดงผลเป็น ${escapeHtml(r.disp)}</span>` : ''}`}</td>
         <td class="cell-num">${numIn(r, 'sqm100', can, 'พื้นที่ ตรม. 100%')}</td>
         <td class="cell-num">${numIn(r, 't100', can, 'พื้นที่ Tons. 100%')}</td>
         <td class="cell-num">${numIn(r, 'fileCap', can, 'พื้นที่จัดเก็บจริง Tons.')}<span class="road-auto dens">${densText(r)}</span></td>
+        <td class="cell-num">${numIn(r, 't35', can, 'พื้นที่จัดเก็บ 35% (ตัน)')}</td>
+        <td class="cell-num">${numIn(r, 't40', can, 'พื้นที่จัดเก็บ 40% (ตัน)')}</td>
         <td class="cell-num sep">${numIn(r, 'area', can, 'ถนน ตรม.')}</td>
         <td class="cell-num">${numIn(r, 'tons', can, 'ถนน ตัน')}<span class="road-auto">${autoHtml(r, i, can)}</span></td>
         <td class="road-status">${statusHtml(r)}</td>
@@ -3951,7 +4060,7 @@ const RoadConfig = (() => {
         <td class="road-err">${isDirty(r) ? escapeHtml(rowErrors(r).join(' · ')) : ''}</td>
       </tr>`).join('');
     renderFoot();
-    el('roadCfgMeta').innerHTML = `กรอกตัวเลขในตารางได้เลย แล้วกด "บันทึก" · <b>จริง Tons. = 100%</b> ของโรง · ถนนอยู่นอก 100% (ใส่ ตรม. แล้วระบบแปลงเป็นตันให้ หรือพิมพ์ตันเองก็ได้)`
+    el('roadCfgMeta').innerHTML = `กรอกตัวเลขในตารางได้เลย แล้วกด "บันทึก" · ตอนนี้ใช้ <b>${escapeHtml(CAP_BASIS[capBasis()].label)}</b> เป็น 100% (เปลี่ยนได้ที่ "ความจุ 100% =" หน้าสรุปผล/แดชบอร์ด) · 35% / 40% เว้นว่างได้ = Tons. 100% × 35% / 40% · ถนนอยู่นอก 100%`
       + (latestDate ? ` · Stock ณ ${escapeHtml(fmtDateKey(latestDate))}` : '') + (Auth.isSignedIn() ? '' : ' · <b>🔒 ใส่รหัสพนักงานด้านบนก่อนจึงจะแก้ไขได้</b>');
     syncButtons();
   }
@@ -3959,7 +4068,7 @@ const RoadConfig = (() => {
     const sum = (f) => rows.reduce((a, r) => a + (bad(r[f]) ? 0 : r[f]), 0);
     const disps = [...new Set(rows.map(r => r.disp))].map(groupSplit).filter(R => R.eating);
     const eatT = disps.reduce((a, R) => a + R.roadUsed, 0), nEat = disps.length, eatCap = disps.reduce((a, R) => a + R.roadCap, 0);
-    el('roadCfgTfoot').innerHTML = `<tr><td>รวม ${rows.length} โรง</td><td class="cell-num">${fmtNum(sum('sqm100'), 2)}</td><td class="cell-num">${fmtNum(sum('t100'), 2)}</td><td class="cell-num">${fmtNum(sum('fileCap'), 2)}</td><td class="cell-num sep">${fmtNum(sum('area'), 2)}</td><td class="cell-num">${fmtNum(sum('tons'), 2)}</td>
+    el('roadCfgTfoot').innerHTML = `<tr><td>รวม ${rows.length} โรง</td><td class="cell-num">${fmtNum(sum('sqm100'), 2)}</td><td class="cell-num">${fmtNum(sum('t100'), 2)}</td><td class="cell-num">${fmtNum(sum('fileCap'), 2)}</td><td class="cell-num">${fmtNum(rows.reduce((a, r) => a + (r.t35 === null || bad(r.t35) ? (bad(r.t100) ? 0 : r.t100 * 0.35) : r.t35), 0), 2)}</td><td class="cell-num">${fmtNum(rows.reduce((a, r) => a + (r.t40 === null || bad(r.t40) ? (bad(r.t100) ? 0 : r.t100 * 0.40) : r.t40), 0), 2)}</td><td class="cell-num sep">${fmtNum(sum('area'), 2)}</td><td class="cell-num">${fmtNum(sum('tons'), 2)}</td>
       <td class="road-status">${!nEat ? '✓ ไม่มีโรงที่เกิน 100%' : eatCap > 0 ? `🚧 ${nEat} โรงเกิน 100% · วางบนถนน ${fmtNum(eatT, 2)} / ${fmtNum(eatCap, 2)} t (${(eatT / eatCap * 100).toFixed(1)}%)` : `⛔ ${nEat} โรงเกิน 100% — ใส่พื้นที่ถนนเพื่อดูว่าวางบนถนนไปเท่าไร`}</td><td colspan="3"></td></tr>`;
   }
   function syncButtons(){
@@ -3977,7 +4086,7 @@ const RoadConfig = (() => {
     if (f === 'note') r.note = inp.value.slice(0, 200);
     else if (f === 'loc'){ r.loc = inp.value.replace(/\s+/g, ' ').trimStart().slice(0, 30); r.disp = locationDisplayCode(r.loc.trim()); }
     else {
-      r[f] = parseIn(inp.value);
+      r[f] = OPT_F.includes(f) ? parseOpt(inp.value) : parseIn(inp.value);
       if (f === 'tons') r.manualTons = true;
       // พื้นที่ถนน (ตรม.) หรือ ตัน/ตรม. ของโรงเปลี่ยน → คำนวณตันถนนใหม่ (ถ้าไม่ได้พิมพ์ตันเอง)
       if ((f === 'area' || f === 'sqm100' || f === 'fileCap') && !r.manualTons && !bad(r.area) && density(r) > 0) r.tons = r2(r.area * density(r));
@@ -3991,7 +4100,7 @@ const RoadConfig = (() => {
       const f = inp.dataset.f;
       if (f === 'loc'){ inp.classList.toggle('invalid', !r.loc.trim() || rowErrors(r).includes('ชื่อโรงซ้ำ')); return; }
       const cur = f === 'note' ? r.note : r[f], orig = r.orig[f];
-      inp.classList.toggle('changed', f === 'note' ? (cur || '') !== (orig || '') : r2(cur) !== r2(orig) || (r.isNew && AREA_F.includes(f)));
+      inp.classList.toggle('changed', f === 'note' ? (cur || '') !== (orig || '') : !same(cur, orig) || (r.isNew && AREA_F.includes(f) && cur !== null));
       inp.classList.toggle('invalid', f !== 'note' && bad(cur));
       if (f === 'tons' && document.activeElement !== inp && !bad(r.tons)) inp.value = r2(r.tons);
     });
@@ -4015,7 +4124,8 @@ const RoadConfig = (() => {
     const now = new Date().toISOString();
     try {
       if (areaRows.length){
-        const payload = areaRows.map(r => ({ location_code: r.loc.trim(), storage_area_sqm_100: r3(r.sqm100), storage_capacity_tons_100: r3(r.t100), actual_capacity_tons: r3(r.fileCap), imported_at: now }));
+        const payload = areaRows.map(r => ({ location_code: r.loc.trim(), storage_area_sqm_100: r3(r.sqm100), storage_capacity_tons_100: r3(r.t100), actual_capacity_tons: r3(r.fileCap),
+          storage_capacity_tons_35: r.t35 === null ? null : r3(r.t35), storage_capacity_tons_40: r.t40 === null ? null : r3(r.t40), imported_at: now }));
         const { error } = await sb.from('locations').upsert(payload, { onConflict: 'location_code' });
         if (error) throw error;
         // ประวัติการนำเข้า: บอกว่าพื้นที่คลังถูกแก้จากหน้าเว็บ (ไม่ใช่ไฟล์ Excel)
@@ -4039,7 +4149,7 @@ const RoadConfig = (() => {
   }
   function addRow(){
     if (!Auth.isSignedIn()) return;
-    const v = { sqm100: 0, t100: 0, fileCap: 0, area: 0, tons: 0, note: '' };
+    const v = { sqm100: 0, t100: 0, fileCap: 0, t35: null, t40: null, area: 0, tons: 0, note: '' };
     rows.push({ loc: '', disp: '', ...v, isNew: true, by: null, at: null, used: 0, orig: { ...v }, manualTons: false });
     render();
     const ins = el('roadCfgTbody').querySelectorAll('tr.is-new input[data-f="loc"]:not([disabled])'); if (ins.length) ins[ins.length - 1].focus();
@@ -4288,6 +4398,8 @@ const ImportPage = (() => {
     Object.keys(raw[0]).forEach(k => {
       const nk = normalizeHeader(k);
       if (nk === 'Location') keyMap.location = k;
+      else if (/35\s*%/.test(nk)) keyMap.cap35 = k;        // พื้นที่จัดเก็บ 35% (ตัน) — มีหรือไม่มีก็ได้
+      else if (/40\s*%/.test(nk)) keyMap.cap40 = k;
       else if (nk.includes('ตรม')) keyMap.sqm = k;
       else if (nk.includes('จริง')) keyMap.actual = k;
       else if (nk.includes('Tons')) keyMap.capacity100 = k;
@@ -4299,6 +4411,9 @@ const ImportPage = (() => {
       storage_area_sqm_100: keyMap.sqm ? roundNum(r[keyMap.sqm]) : null,
       storage_capacity_tons_100: keyMap.capacity100 ? roundNum(r[keyMap.capacity100]) : null,
       actual_capacity_tons: keyMap.actual ? roundNum(r[keyMap.actual]) : null,
+      // ส่งคอลัมน์ 35% / 40% เฉพาะเมื่อไฟล์มี — ไม่งั้นค่าที่กรอกไว้ในหน้าเว็บจะถูกล้างทิ้งตอน upsert
+      ...(keyMap.cap35 ? { storage_capacity_tons_35: roundNum(r[keyMap.cap35]) } : {}),
+      ...(keyMap.cap40 ? { storage_capacity_tons_40: roundNum(r[keyMap.cap40]) } : {}),
     }));
   }
 
@@ -5041,7 +5156,7 @@ const TrendsPage = (() => {
         sb.from('v_movement_daily').select('*').order('date_key'),
         sb.from('v_movement_by_location').select('*'),
         sb.from('v_daily_breakdown').select('*'),
-        sb.from('v_location_capacity').select('location_code,actual_capacity_tons'),
+        fetchCapacityRows(),
         sb.from('v_import_health').select('*'),
         sb.from('v_agg_status').select('*').maybeSingle(),
         sb.from('v_location_group_daily').select('date_key,location_code,dim_type,dim_value,weight_kg'),
@@ -5700,7 +5815,7 @@ const PlanningPage = (() => {
     try {
       const [baseRes, capRes] = await Promise.all([
         sb.rpc('plan_type_baseline', { p_pairs: 1 }), // ใช้เฉพาะยอดสต็อกล่าสุด (stock_kg) ไม่ใช้อัตราเข้า-ออก
-        sb.from('v_location_capacity').select('location_code,actual_capacity_tons'),
+        fetchCapacityRows(),
       ]);
       if (baseRes.error) throw baseRes.error;
       if (capRes.error) throw capRes.error;
@@ -6401,6 +6516,51 @@ const ExecPage = (() => {
     if (!(f.pct > 100) || !R || !R.hasRoad) return facPill(f.pct);
     return `<span class="ex-pill f-red">${R.overTotal > 0.005 ? '⛔ เกินถนน' : '🚧 วางบนถนน'}</span>`;
   };
+  const pctT = (v) => `${v.toFixed(1)}%`;
+  function facCard(f){
+    // รูปแบบการ์ดเดิม (% ใหญ่ + หลอดพลังมีลูกศร + แถวตัวเลข "ชื่อ | ค่า | ตัน") แต่ข้อมูลครบตามแบบผู้ใช้ (25 ธ.ค. 2569)
+    const t = facTier(f.pct), R = f.R;
+    const area = f.file, used = f.used, road = R.roadCap, cap = area + road;
+    const onRoad = Math.min(Math.max(0, used - area), road);
+    const over = Math.max(0, used - cap);                        // ล้นเกิน Area + ถนน
+    const freeArea = Math.max(0, area - used), freeRoad = Math.max(0, road - onRoad);
+    const P = (v) => area > 0 ? v / area * 100 : 0;               // % เทียบ Area (= 100%)
+    const remain = cap - used;
+    const short = capBasisShort();
+    const pillCls = remain < -0.005 ? 'f-red' : t === 'f-red' ? 'f-hot' : t;
+    const pill = remain < -0.005 ? `ล้น ${fmtNum(-remain, 2)} ตัน` : `เหลือที่ ${fmtNum(remain, 2)} ตัน`;
+    // คำอธิบาย (small.sub) ขึ้นบรรทัดล่างเต็มความกว้างการ์ด — ไม่บีบชื่อแถวจนตัดหลายบรรทัด
+    const line = (k, name, sub, v, cls = '') => `<div class="${cls}"><span><i class="ex-dot ${k}"></i>${name}</span><b>${v}</b><em>${v === '—' ? '' : 'ตัน'}</em>${sub ? `<small class="sub">${sub}</small>` : ''}</div>`;
+    let detail;
+    if (used <= area + 0.005){
+      detail = [line('in', 'ใช้ไป', pctT(P(used)), fmtNum(used, 2)),
+                line('free', `ว่างใน ${escapeHtml(short)}`, pctT(P(freeArea)), fmtNum(freeArea, 2), 'free'),
+                road > 0 ? line('froad', 'ว่างบนถนน', `${pctT(P(road))} · ใช้ได้เมื่อเกิน 100%`, fmtNum(road, 2))
+                         : line('none', 'ถนน', 'ยังไม่ได้ตั้งค่า', '—', 'muted')];
+    } else if (road > 0){
+      detail = [line('in', `ใน ${escapeHtml(short)}`, '100% · เต็มแล้ว', fmtNum(area, 2)),
+                line('road', 'บนถนน', `+${pctT(P(onRoad))} · ${onRoad >= road - 0.005 ? 'เต็มแล้ว' : `ใช้ ${pctT(onRoad / road * 100)} จาก ${fmtNum(road, 2)}`}`, fmtNum(onRoad, 2), 'road on'),
+                over > 0.005 ? line('over', 'ล้นเกินถนน', `+${pctT(P(over))} · ต้องย้ายออก`, fmtNum(over, 2), 'neg')
+                             : line('froad', 'ที่ว่างบนถนน', `${pctT(P(freeRoad))} · ยังรับเพิ่มได้`, fmtNum(freeRoad, 2), 'free')];
+    } else {
+      detail = [line('in', `ใน ${escapeHtml(short)}`, '100% · เต็มแล้ว', fmtNum(area, 2)),
+                line('over', `ล้นเกิน ${escapeHtml(short)}`, `+${pctT(P(used - area))} · ต้องย้ายออก`, fmtNum(used - area, 2), 'neg'),
+                line('none', 'ถนน', 'ยังไม่ได้ตั้งค่า', '—', 'muted')];
+    }
+    const roadPct = road > 0 && area > 0 ? road / area * 100 : 0;
+    const chips = Object.entries(f.groups).filter(([, v]) => v >= 0.5).sort((a, b) => b[1] - a[1]);
+    return `<div class="ex-card ex-fac ${t}">
+      <div class="ex-fac-h"><b title="${escapeHtml(f.loc)}">${escapeHtml(f.loc)}</b><span class="ex-pill ${pillCls}">${pill}</span></div>
+      <div class="ex-pow-top"><span class="ex-pow-pct ${t}">${f.pct.toFixed(1)}<small>%</small></span><span class="ex-pow-lbl">ปริมาณสินค้าปัจจุบัน</span></div>
+      ${powBar(f.pct, roadPct, t, `${f.loc} จัดเก็บ ${f.pct.toFixed(1)}% ของ ${short}`)}
+      <div class="ex-lines">
+        <div class="cap"><span>Capacity</span><b>${fmtNum(cap, 2)}</b><em>ตัน</em><small class="sub">${escapeHtml(short)} ${fmtNum(area, 2)}${road > 0 ? ` + ถนน ${fmtNum(road, 2)}` : ''} · ${pctT(P(cap))} ของ ${escapeHtml(short)}</small></div>
+        <div class="now"><span>ปริมาณสินค้า</span><b>${fmtNum(used, 2)}</b><em>ตัน</em><small class="sub">${pctT(f.pct)} ของ ${escapeHtml(short)}</small></div>
+        ${detail.join('')}
+      </div>
+      <div class="ex-chips"><span class="ex-chips-h">ประเภทที่เก็บ</span>${chips.map(([k, v]) => `<span class="ex-chip"><i style="background:${GP_COLOR[k] || '#c9d6da'};"></i>${escapeHtml(k)} <b>${fmtNum(v, 2)}</b></span>`).join('') || '<span class="cell-muted">—</span>'}</div>
+    </div>`;
+  }
   /* หลอดพลังแบบมีถนน (ผู้ใช้ขอ 24 ธ.ค. 2569): พื้นที่ใน Area = 100% · ถนนอยู่ "นอก" 100% ต่อท้ายหลอด
      ลูกศร ▼ ด้านบนชี้เส้น 100% (Area) · ลูกศร ▲ ด้านล่างชี้ว่าตอนนี้จัดเก็บอยู่ที่กี่ %
      usedPct = ใช้ไป ÷ Area × 100 · roadPct = ถนน ÷ Area × 100 (0 = ไม่แสดงถนน) */
@@ -6414,7 +6574,7 @@ const ExecPage = (() => {
     // ลูกศรอยู่ตรงเส้นพอดี · ข้อความวางข้างลูกศร (ครึ่งขวาของหลอด → ข้อความไปทางซ้าย กันล้นการ์ด)
     const lbl = (x, arrow, txt, cls) => `<span class="ex-pw-lbl ${cls}" style="left:${x}%;"><i class="ar">${arrow}</i><span class="tx ${x > 55 ? 'to-l' : 'to-r'}">${txt}</span></span>`;
     return `<div class="ex-pw${big ? ' big' : ''}">
-      <div class="ex-pw-row top">${lbl(X(100), '▼', `100% Area${roadPct > 0 ? ` · ถนน +${roadPct.toFixed(1)}%` : ''}`, 'p100')}</div>
+      <div class="ex-pw-row top">${lbl(X(100), '▼', `100% ${capBasisShort()}${roadPct > 0 ? ` · ถนน +${roadPct.toFixed(1)}%` : ''}`, 'p100')}</div>
       <div class="ex-pow ${t}${big ? ' big' : ''}" role="meter" aria-valuemin="0" aria-valuemax="${(100 + roadPct).toFixed(0)}" aria-valuenow="${Math.round(usedPct)}" aria-label="${escapeHtml(aria)}">
         ${roadPct > 0 ? `<span class="road-zone" style="left:${X(100)}%;width:${X(roadEnd) - X(100)}%;right:auto;" title="พื้นที่ถนน (นอก 100%)"></span>` : ''}
         <i class="fill" style="width:${X(Math.min(usedPct, 100))}%;"></i>
@@ -6443,7 +6603,7 @@ const ExecPage = (() => {
       const base = (dRes.data || [])[0]?.date_key;
       if (!base) throw new Error('ยังไม่มีข้อมูลสต็อก — นำเข้าไฟล์สต็อกก่อน');
       const [capRes, locRes, lgRes, detRes] = await Promise.all([
-        sb.from('v_location_capacity').select('location_code,actual_capacity_tons,file_capacity_tons,road_capacity_tons,road_area_sqm'),
+        fetchCapacityRows(),
         sb.from('v_location_daily').select('location_code,total_weight_kg').eq('date_key', base),
         sb.from('v_location_group_daily').select('location_code,dim_value,weight_kg').eq('date_key', base).eq('dim_type', 'group_product'),
         sb.rpc('plan_type_detail'),
@@ -6498,7 +6658,7 @@ const ExecPage = (() => {
       <div class="ex-ov-top">
         <div class="ex-ov-pct"><span class="ex-pow-pct ${tt}">${T.pct.toFixed(1)}<small>%</small></span><span class="ex-pow-lbl">ใช้พื้นที่จัดเก็บสินค้า</span>${facPill(T.pct)}</div>
         <div class="ex-ov-nums">
-          <div class="total"><small>พื้นที่ทั้งหมด (Area = 100%)</small><b>${fmtNum(T.cap, 2)}</b><em>ตัน · ${F.length} โรง${T.road > 0 ? ` · ถนนที่ใช้อยู่ ${fmtNum(T.road, 2)} (นอก 100%)` : ''}</em></div>
+          <div class="total"><small>พื้นที่ทั้งหมด (${escapeHtml(capBasisShort())} = 100%)</small><b>${fmtNum(T.cap, 2)}</b><em>ตัน · ${F.length} โรง${T.road > 0 ? ` · ถนนที่ใช้อยู่ ${fmtNum(T.road, 2)} (นอก 100%)` : ''}</em></div>
           <div class="used"><small>ใช้ไป (Stock)</small><b>${fmtNum(T.used, 2)}</b><em>ตัน · ${T.pct.toFixed(1)}%</em></div>
           <div class="free"><small>คงเหลือ</small><b>${fmtNum(T.free, 2)}</b><em>ตัน · ${(100 - T.pct).toFixed(1)}%</em></div>
         </div>
@@ -6563,25 +6723,10 @@ const ExecPage = (() => {
     renderSubgroups(slocRows, T.used);
     // แยกโรง
     // การ์ดโรง: หลอดพลัง (เต็มหลอดเมื่อเกินพิกัด + ส่วนเกินลายส้ม) + ตัวเลข 3 บรรทัดชัดๆ
-    el('exFacs').innerHTML = [...F].sort((a, b) => b.pct - a.pct).map(f => {
-      const t = facTier(f.pct);
-      const R = f.R;
-      // ถนนแสดงเฉพาะโรงที่สต็อกเกิน 100% (Area) และตั้งค่าถนนไว้แล้ว
-      const roadPct = R.eating && R.hasRoad && f.file > 0 ? R.roadCap / f.file * 100 : 0;
-      return `<div class="ex-card ex-fac ${t}${R.eating ? ' eating' : ''}">
-        <div class="ex-fac-h"><b>${escapeHtml(f.loc)}</b>${facPillR(f)}</div>
-        <div class="ex-pow-top"><span class="ex-pow-pct ${t}">${f.pct.toFixed(1)}<small>%</small></span><span class="ex-pow-lbl">ใช้พื้นที่</span></div>
-        ${powBar(f.pct, roadPct, t, `${f.loc} จัดเก็บ ${f.pct.toFixed(1)}% ของพื้นที่ใน Area`)}
-        <div class="ex-lines">
-          <div><span>พื้นที่ Area<small>= 100%</small></span><b>${fmtNum(f.file, 2)}</b><em>ตัน</em></div>
-          <div><span>ใช้ไป</span><b>${fmtNum(f.used, 2)}</b><em>ตัน</em></div>
-          <div class="${f.free < 0 ? 'neg' : 'free'}"><span>${f.free < 0 ? 'เกิน 100%' : 'คงเหลือ'}</span><b>${f.free < 0 ? '+' : ''}${fmtNum(Math.abs(f.free), 2)}</b><em>ตัน</em></div>
-          ${R.eating && R.hasRoad ? `<div class="road on" title="${escapeHtml(`ส่วนที่เกิน 100% (Area ${fmtNum(R.fileCap, 2)} ตัน) วางบนถนน · ถนนรับได้ ${fmtNum(R.roadCap, 2)} ตัน`)}"><span>🚧 วางบนถนน<small>${R.roadPct.toFixed(1)}% ของถนน ${fmtNum(R.roadCap, 2)}</small></span><b>${fmtNum(R.roadUsed, 2)}</b><em>ตัน</em></div>` : ''}
-          ${R.eating && R.hasRoad && R.overTotal > 0.005 ? `<div class="neg"><span>⛔ ล้นถนน</span><b>+${fmtNum(R.overTotal, 2)}</b><em>ตัน</em></div>` : ''}
-          ${R.eating && !R.hasRoad ? `<div class="road on"><span>🚧 ถนน<small>ยังไม่ได้ตั้งค่าถนนของโรงนี้</small></span><b>—</b><em></em></div>` : ''}
-        </div>
-        <div class="ex-chips">${Object.entries(f.groups).filter(([, v]) => v >= 0.5).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="ex-chip"><i style="background:${GP_COLOR[k] || '#c9d6da'};"></i>${escapeHtml(k)} <b>${fmtNum(v, 2)}</b></span>`).join('')}</div></div>`;
-    }).join('');
+    // การ์ดโรง (ผู้ใช้ส่งแบบ 25 ธ.ค. 2569): ข้อมูลครบแบบตัวอย่าง แต่คงรูปแบบการ์ดเดิม
+    //   ปริมาณสินค้าปัจจุบัน (% ของ Area + ตัน) · Capacity = Area + ถนน (% ของ Area) · หลอดแบ่งช่วง + ลูกศร ▼100% / ▲จัดเก็บ
+    //   รายการ 3 แถวเสมอ (การ์ดสูงเท่ากัน): ใช้ไป/ในพื้นที่ · ว่าง/บนถนน · ว่างบนถนน/ล้นเกินถนน
+    el('exFacs').innerHTML = [...F].sort((a, b) => b.pct - a.pct).map(f => facCard(f)).join('');
     el('exNote').innerHTML = '<b>ที่มาของตัวเลข</b><br/>• พื้นที่ทั้งหมด = ผลรวมความจุจริงของทุกโรง · พื้นที่ใช้ไป = Stock ณ วันที่ข้อมูลล่าสุด · คงเหลือ = ทั้งหมด − ใช้ไป (โรงที่เกินพิกัดทำให้ยอดรวมคงเหลือลดลงด้วย)<br/>'
       + '• ความจุ = ค่า "พื้นที่จัดเก็บจริง Tons." จากไฟล์ Area ที่นำเข้า · ความจุของกลุ่มสินค้า = ผลรวมความจุทั้งโรงของโรงที่กลุ่มนั้นเป็นสินค้าหลัก (น้ำหนักมากสุดในโรง) — 1 โรงนับให้กลุ่มเดียว ไม่นับซ้ำ<br/>'
       + '• หน่วย: ตัน ทศนิยม 2 ตำแหน่ง · % ทศนิยม 1 ตำแหน่ง · เกณฑ์กลุ่มสินค้าเดียวกับการ์ดกลุ่มสินค้าในหน้าแดชบอร์ด';
