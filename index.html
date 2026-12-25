@@ -108,6 +108,33 @@
   main{max-width:1360px;margin:0 auto;padding:24px 20px 60px;}
   .cap-basis{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--navy-900);background:#fff8e1;border:1px solid #fdc440;border-radius:9px;padding:4px 8px;}
   .cap-basis select{font:inherit;font-weight:700;border:0;background:transparent;color:var(--navy-900);cursor:pointer;}
+  /* ===== หน้านำเข้าข้อมูลแบบแท็บ ===== */
+  .imp-head{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:stretch;justify-content:space-between;margin-bottom:12px;}
+  .imp-title{display:flex;flex-direction:column;justify-content:center;gap:3px;}
+  .imp-title b{font-size:20px;color:var(--navy-900);} .imp-title span{font-size:12.5px;color:var(--gray-600);}
+  .imp-head .auth-box{flex:1 1 520px;margin:0;}
+  .imp-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 16px;position:sticky;top:72px;z-index:20;background:var(--gray-50,#f3f6f7);padding:6px 0;}
+  .imp-tab{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--gray-200);background:#fff;border-radius:12px;padding:10px 12px;color:var(--navy-900);font:inherit;cursor:pointer;position:relative;transition:.15s;min-width:0;}
+  .imp-tab:hover{border-color:#8bbade;box-shadow:0 2px 8px rgba(12,56,67,.08);}
+  .imp-tab .n{flex:none;width:28px;height:28px;border-radius:8px;background:#eef2f4;color:var(--navy-900);font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .imp-tab .t{display:flex;flex-direction:column;font-weight:700;font-size:14.5px;min-width:0;}
+  .imp-tab .t small{font-weight:400;font-size:11.5px;color:var(--gray-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .imp-tab.active{background:var(--navy-900);border-color:var(--navy-900);color:#fff;box-shadow:inset 0 -4px 0 #fdc440;}
+  .imp-tab.active .n{background:#fdc440;color:var(--navy-900);} .imp-tab.active .t small{color:#c9d6e8;}
+  .imp-badge{margin-left:auto;flex:none;align-self:flex-start;font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;background:#fff3cf;color:#6b4b00;white-space:nowrap;}
+  .imp-badge:empty{display:none;} .imp-badge.bad{background:#fde2e2;color:#a4161a;}
+  .imp-panel{display:none;} .imp-panel.active{display:block;animation:fadein .2s ease;}
+  .imp-panel > .section-title:first-child{margin-top:0;}
+  .imp-two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start;}
+  .imp-col > .section-title:first-child{margin-top:0;}
+  .imp-two table.data-table{min-width:0;}   /* ตารางเล็ก 4–5 คอลัมน์ ไม่ต้องบังคับกว้าง 960px (กันซ้อน/แถบเลื่อน) */
+  #view-import .history-table-wrap{margin-top:10px;}
+  @media (max-width:1100px){ .imp-tabs{grid-template-columns:repeat(2,minmax(0,1fr));} .imp-two{grid-template-columns:1fr;} }
+  @media (max-width:640px){ .imp-tabs{top:58px;} .imp-tab{padding:8px;gap:7px;flex-wrap:wrap;} .imp-tab .n{width:24px;height:24px;} .imp-tab .t{font-size:13px;} .imp-tab .t small{display:none;} .imp-badge{font-size:10px;padding:1px 6px;} .imp-title b{font-size:17px;} }
+  #view-import .agg-status:empty{display:none;}
+  /* หน้านำเข้าข้อมูลใช้เต็มความกว้างจอ (ผู้ใช้ขอ 25 ธ.ค. 2569: ไม่ให้มีพื้นที่ว่างซ้าย-ขวา) */
+  main:has(#view-import.visible){max-width:none;padding-left:24px;padding-right:24px;}
+  @media (max-width:640px){ main:has(#view-import.visible){padding-left:12px;padding-right:12px;} }
   .route-view{display:none;}
   .route-view.visible{display:block;animation:fadein .3s cubic-bezier(.2,.7,.3,1);}
   @keyframes fadein{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
@@ -767,19 +794,23 @@
   .road-cfg-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
   .road-dirty{font-size:12.5px;font-weight:600;color:#b45309;}
   .road-table td{vertical-align:middle;}
-  .road-table .road-in{width:96px;font-family:'IBM Plex Mono',monospace;font-size:13px;text-align:right;padding:6px 8px;border:1px solid var(--gray-200);border-radius:7px;background:#fff;color:var(--navy-900);}
-  .road-table .road-in.note{width:130px;text-align:left;font-family:inherit;}
+  .road-table .road-in{width:78px;font-family:'IBM Plex Mono',monospace;font-size:13px;text-align:right;padding:6px 8px;border:1px solid var(--gray-200);border-radius:7px;background:#fff;color:var(--navy-900);}
+  .road-table .road-in.note{width:110px;text-align:left;font-family:inherit;}
   .road-table .road-in.changed{border-color:#fdc440;background:#fffbea;}
   .road-table .road-in.invalid{border-color:#ff6a05;background:#fff1e8;}
   .road-table .road-in:disabled{background:#f3f6f7;color:var(--gray-500,#8a9ba1);}
   .road-table .road-auto{font-size:11px;color:var(--gray-500,#8a9ba1);display:block;margin-top:2px;}
   .road-table .road-auto button{border:0;background:none;color:#2f74a8;cursor:pointer;font-size:11px;padding:0;text-decoration:underline;}
-  .road-table .road-status{font-size:12.5px;line-height:1.35;}
+  .road-table .road-status{font-size:12.5px;line-height:1.35;min-width:180px;}
+  .data-table.road-table th,.data-table.road-table td{padding-left:8px;padding-right:8px;white-space:normal;}
+  .data-table.road-table .grp{white-space:normal;}
+  .road-table .road-status{max-width:240px;} .road-table .road-auto{white-space:nowrap;}
   .road-table .road-status b{font-family:'IBM Plex Mono',monospace;}
   .road-table .road-status .on{color:#b45309;font-weight:600;} .road-table .road-status .over{color:#c1121f;font-weight:700;}
   .road-table tfoot td{font-weight:700;background:#f6f9fa;}
-  .road-table .road-err{font-size:11.5px;color:#c2410c;font-weight:600;min-width:90px;}
-  .road-table th.grp-h{text-align:center;border-bottom:1px solid rgba(255,255,255,.25);} .road-table th.grp-h.road{background:rgba(253,196,64,.18);}
+  .road-table .road-err{font-size:11.5px;color:#c2410c;font-weight:600;max-width:120px;}
+  .road-table .road-err:empty{padding:0;}
+  .road-table th.grp-h{text-align:center;border-bottom:1px solid rgba(255,255,255,.25);} .road-table th.grp-h.road{background:#7a5a00;color:#fff;}
   .road-table .sep{border-left:2px solid #fdc440;}
   .road-table tr.is-new td{background:#fffbea;}
   .road-table .road-in.code{width:110px;text-align:left;font-family:inherit;}
@@ -1530,17 +1561,29 @@
 
   <!-- ============ IMPORT VIEW ============ -->
   <div id="view-import" class="route-view">
-    <div class="auth-box" id="authBox"></div>
+    <!-- หน้านำเข้าข้อมูล (ออกแบบใหม่ 25 ธ.ค. 2569): แบ่งเป็นแท็บ 4 ส่วนชัดเจน · เต็มความกว้างจอ -->
+    <div class="imp-head">
+      <div class="imp-title"><b>📥 นำเข้า &amp; ตั้งค่าข้อมูล</b><span>เลือกแท็บด้านล่าง — นำเข้าไฟล์ · กรอกพื้นที่คลัง/ถนน · ดู/ลบข้อมูลในระบบ · ประวัติ</span></div>
+      <div class="auth-box" id="authBox"></div>
+    </div>
     <div class="agg-status" id="aggStatus"></div>
 
-    <div class="section-title">📥 นำเข้าข้อมูล <span class="tag">รายการสินค้า/สต็อก = เพิ่มต่อจากเดิม (ลบตามวันที่ได้) · พื้นที่คลัง/กลุ่มสินค้า = แทนที่ข้อมูลเดิมทั้งหมดทุกครั้ง</span></div>
+    <div class="imp-tabs" role="tablist" aria-label="ส่วนของหน้านำเข้าข้อมูล">
+      <button type="button" class="imp-tab" role="tab" data-tab="files"><span class="n">1</span><span class="t">นำเข้าไฟล์<small>สต็อก · พื้นที่คลัง · กลุ่มสินค้า</small></span></button>
+      <button type="button" class="imp-tab" role="tab" data-tab="area"><span class="n">2</span><span class="t">พื้นที่คลัง + ถนน<small>กรอกเองได้ ไม่ต้องใช้ไฟล์</small></span><em class="imp-badge" id="impBadgeArea"></em></button>
+      <button type="button" class="imp-tab" role="tab" data-tab="data"><span class="n">3</span><span class="t">ข้อมูลในระบบ<small>Storage · สต็อกรายวัน · ลบตามวัน</small></span><em class="imp-badge" id="impBadgeData"></em></button>
+      <button type="button" class="imp-tab" role="tab" data-tab="history"><span class="n">4</span><span class="t">ประวัติการนำเข้า<small>ใคร/เมื่อไร/ไฟล์อะไร</small></span></button>
+    </div>
+
+    <section class="imp-panel" data-panel="files" role="tabpanel">
+    <div class="section-title">📥 นำเข้าไฟล์ <span class="tag">สต็อก = เพิ่มต่อจากเดิม (ลบตามวันที่ได้ที่แท็บ 3) · พื้นที่คลัง/กลุ่มสินค้า = แทนที่ตามรหัสในไฟล์</span></div>
 
     <div class="import-grid">
 
       <!-- Stock -->
       <div class="import-card">
         <h3>📦 รายการสินค้า / สต็อก</h3>
-        <div class="desc">ไฟล์ SAP Export แบบหน้าเว็บ (.mhtml / .htm) — คอลัมน์: Material, Material Description, Batch, Unrestricted, Storage Location, น้ำหนักรวม<br/><b style="color:var(--orange-500);">📌 นำเข้าแบบ "วางเติม" — ข้อมูลเดิมจะไม่ถูกลบ ระบบบันทึกวันที่นำเข้าไว้ให้ทุกแถว ลบย้อนหลังตามวันที่ได้ด้านล่าง</b></div>
+        <div class="desc">ไฟล์ SAP Export แบบหน้าเว็บ (.mhtml / .htm) — คอลัมน์: Material, Material Description, Batch, Unrestricted, Storage Location, น้ำหนักรวม<br/><b style="color:var(--orange-500);">📌 นำเข้าแบบ "วางเติม" — ข้อมูลเดิมจะไม่ถูกลบ ระบบบันทึกวันที่นำเข้าไว้ให้ทุกแถว ลบย้อนหลังตามวันที่ได้ (ปุ่มด้านล่าง หรือแท็บ 3)</b></div>
         <label class="dropzone" id="dzStock">
           <input type="file" id="fileStock" accept=".mhtml,.htm,.html" />
           <div class="dz-icon">📄</div>
@@ -1572,7 +1615,7 @@
           <button class="btn btn-primary" id="btnImportArea" disabled>นำเข้าไฟล์พื้นที่คลัง</button>
           <button class="btn btn-danger-outline" id="btnDeleteAllArea">🗑️ ลบข้อมูลพื้นที่คลังทั้งหมด</button>
         </div>
-        <a href="javascript:void(0)" class="area-form-link" id="lnkAreaForm">✏️ ไม่ต้องใช้ไฟล์ก็ได้ — กรอก/แก้พื้นที่แต่ละโรง + ถนน ในตารางด้านล่าง</a>
+        <a href="javascript:void(0)" class="area-form-link" id="lnkAreaForm">✏️ ไม่ต้องใช้ไฟล์ก็ได้ — กรอก/แก้พื้นที่แต่ละโรง + ถนน ที่แท็บ 2</a>
         <div class="last-import-info" id="lastArea">ยังไม่เคยนำเข้าข้อมูล</div>
       </div>
 
@@ -1597,6 +1640,9 @@
 
     </div>
 
+    </section>
+
+    <section class="imp-panel" data-panel="area" role="tabpanel">
     <div class="section-title" id="areaFormTitle">✏️ พื้นที่คลัง + ถนน แต่ละโรง (กรอกได้เลย) <span class="tag">จริง Tons. = 100% ของโรง · ถนนอยู่นอก 100% ใช้เมื่อสต็อกเกิน 100% ("วางบนถนน") · บันทึกลงฐานข้อมูลทันที</span></div>
     <div class="road-cfg">
       <div class="road-cfg-head">
@@ -1618,7 +1664,12 @@
       </div>
     </div>
 
-    <div class="section-title">📋 Storage ที่มีข้อมูลอยู่ในระบบ <span class="tag">อ้างอิงจากข้อมูลสต็อกล่าสุดที่นำเข้า — แยกตาม Storage Location / โรงงาน</span></div>
+    </section>
+
+    <section class="imp-panel" data-panel="data" role="tabpanel">
+    <div class="imp-two">
+    <div class="imp-col">
+    <div class="section-title">📋 Storage ที่มีข้อมูลอยู่ในระบบ <span class="tag">ตามข้อมูลสต็อกล่าสุด — แยกตาม Storage Location / โรงงาน</span></div>
     <div class="history-table-wrap">
       <table class="data-table" id="storageSummaryTable">
         <thead><tr><th>Storage Location</th><th>โรงงาน</th><th class="cell-num">จำนวนแถว</th><th class="cell-num">จำนวน SKU</th><th>นำเข้าล่าสุด</th></tr></thead>
@@ -1626,7 +1677,9 @@
       </table>
     </div>
 
-    <div class="section-title">🗓️ ข้อมูลสต็อกแยกตามวันที่นำเข้า <span class="tag">โหมด "วางเติม" — เลือกลบข้อมูลของวันที่ต้องการได้โดยไม่กระทบวันอื่น</span></div>
+    </div>
+    <div class="imp-col">
+    <div class="section-title">🗓️ ข้อมูลสต็อกแยกตามวันที่นำเข้า <span class="tag">ลบเฉพาะวันที่ต้องการได้ ไม่กระทบวันอื่น</span></div>
     <div class="history-table-wrap">
       <table class="data-table" id="stockByDateTable">
         <thead><tr><th>วันที่นำเข้า</th><th class="cell-num">จำนวนแถว</th><th class="cell-num">น้ำหนักรวม (ตัน)</th><th></th></tr></thead>
@@ -1634,6 +1687,11 @@
       </table>
     </div>
 
+    </div>
+    </div>
+    </section>
+
+    <section class="imp-panel" data-panel="history" role="tabpanel">
     <div class="section-title">🕒 ประวัติการนำเข้าข้อมูล <span class="tag" id="historyCount"></span></div>
     <div class="history-table-wrap">
       <table class="data-table" id="historyTable">
@@ -1641,6 +1699,7 @@
         <tbody id="historyTbody"><tr><td colspan="4"><div class="empty-state">ยังไม่มีประวัติการนำเข้า</div></td></tr></tbody>
       </table>
     </div>
+    </section>
 
   </div>
 
@@ -4068,6 +4127,8 @@ const RoadConfig = (() => {
     const sum = (f) => rows.reduce((a, r) => a + (bad(r[f]) ? 0 : r[f]), 0);
     const disps = [...new Set(rows.map(r => r.disp))].map(groupSplit).filter(R => R.eating);
     const eatT = disps.reduce((a, R) => a + R.roadUsed, 0), nEat = disps.length, eatCap = disps.reduce((a, R) => a + R.roadCap, 0);
+    const badge = el('impBadgeArea');
+    if (badge){ badge.textContent = nEat ? `${nEat} โรงเกิน 100%` : `${rows.length} โรง`; badge.classList.toggle('bad', !!nEat); }
     el('roadCfgTfoot').innerHTML = `<tr><td>รวม ${rows.length} โรง</td><td class="cell-num">${fmtNum(sum('sqm100'), 2)}</td><td class="cell-num">${fmtNum(sum('t100'), 2)}</td><td class="cell-num">${fmtNum(sum('fileCap'), 2)}</td><td class="cell-num">${fmtNum(rows.reduce((a, r) => a + (r.t35 === null || bad(r.t35) ? (bad(r.t100) ? 0 : r.t100 * 0.35) : r.t35), 0), 2)}</td><td class="cell-num">${fmtNum(rows.reduce((a, r) => a + (r.t40 === null || bad(r.t40) ? (bad(r.t100) ? 0 : r.t100 * 0.40) : r.t40), 0), 2)}</td><td class="cell-num sep">${fmtNum(sum('area'), 2)}</td><td class="cell-num">${fmtNum(sum('tons'), 2)}</td>
       <td class="road-status">${!nEat ? '✓ ไม่มีโรงที่เกิน 100%' : eatCap > 0 ? `🚧 ${nEat} โรงเกิน 100% · วางบนถนน ${fmtNum(eatT, 2)} / ${fmtNum(eatCap, 2)} t (${(eatT / eatCap * 100).toFixed(1)}%)` : `⛔ ${nEat} โรงเกิน 100% — ใส่พื้นที่ถนนเพื่อดูว่าวางบนถนนไปเท่าไร`}</td><td colspan="3"></td></tr>`;
   }
@@ -4287,8 +4348,12 @@ const ImportPage = (() => {
 
     el('btnDeleteAllStock').addEventListener('click', () => openStockDeleteDialog());
     el('btnDeleteAllArea').addEventListener('click', () => deleteAllData('area'));
-    // ลิงก์ในการ์ด Area → เลื่อนไปตารางกรอก (ไม่เปลี่ยน hash เพราะ hash ใช้กับ router หน้า)
-    el('lnkAreaForm').addEventListener('click', (e) => { e.preventDefault(); el('areaFormTitle').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    // แท็บของหน้านำเข้าข้อมูล (จำแท็บล่าสุดไว้ในเครื่อง)
+    document.querySelectorAll('#view-import .imp-tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+    let saved = 'files'; try { saved = localStorage.getItem('wh2_import_tab') || 'files'; } catch (e) {}
+    showTab(saved);
+    // ลิงก์ในการ์ด Area → ไปแท็บ "พื้นที่คลัง + ถนน"
+    el('lnkAreaForm').addEventListener('click', (e) => { e.preventDefault(); showTab('area'); });
     el('btnDeleteAllGroup').addEventListener('click', () => deleteAllData('group'));
   }
 
@@ -4703,6 +4768,7 @@ const ImportPage = (() => {
       return;
     }
     const signedIn = Auth.isSignedIn();
+    if (el('impBadgeData')) el('impBadgeData').textContent = `${data.length} วัน`;
     tbody.innerHTML = data.map(r => `
       <tr>
         <td>${escapeHtml(fmtDateKey(r.date_key))}</td>
@@ -4908,7 +4974,14 @@ const ImportPage = (() => {
   }
 
   async function reloadInfo(){ await loadLastImportInfo(); await loadImportHistory(); await loadAggStatus(); }
-  return { activate, mount, refreshAuthUI, loadAggStatus, reloadInfo };
+  function showTab(tab){
+    const tabs = [...document.querySelectorAll('#view-import .imp-tab')];
+    if (!tabs.some(b => b.dataset.tab === tab)) tab = 'files';
+    tabs.forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    document.querySelectorAll('#view-import .imp-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === tab));
+    try { localStorage.setItem('wh2_import_tab', tab); } catch (e) {}
+  }
+  return { activate, mount, refreshAuthUI, loadAggStatus, reloadInfo, showTab };
 })();
 
 /* ============================================================
