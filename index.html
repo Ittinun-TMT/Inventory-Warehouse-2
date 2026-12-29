@@ -106,8 +106,37 @@
   }
 
   main{max-width:1360px;margin:0 auto;padding:24px 20px 60px;}
-  .cap-basis{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--navy-900);background:#fff8e1;border:1px solid #fdc440;border-radius:9px;padding:4px 8px;}
-  .cap-basis select{font:inherit;font-weight:700;border:0;background:transparent;color:var(--navy-900);cursor:pointer;}
+  /* ตัวเลือกฐานความจุ 100% (35% / 40%) — ปุ่มสลับ 2 ปุ่ม (ผู้ใช้ขอ 29 ธ.ค. 2569: ตัด "จริง" ออก เลือกง่าย ชัดเจน) */
+  .cap-basis{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--navy-900);background:#fff8e1;border:1px solid #fdc440;border-radius:10px;padding:3px 4px 3px 9px;}
+  .cap-seg{display:inline-flex;background:#fff;border:1px solid #f0d58a;border-radius:8px;padding:2px;gap:2px;}
+  .cap-seg button{font:inherit;font-weight:700;font-size:12.5px;border:0;background:transparent;color:#5b6b70;border-radius:6px;padding:4px 10px;cursor:pointer;line-height:1.2;}
+  .cap-seg button:hover{background:#fff3cf;color:var(--navy-900);}
+  .cap-seg button.on{background:#0c3843;color:#fdc440;box-shadow:0 1px 3px rgba(12,56,67,.25);}
+  .cap-seg button:focus-visible{outline:2px solid #ff6a05;outline-offset:1px;}
+  /* แถบเลือกแบบใหญ่ ในหน้าสรุปผล */
+  .cb-big{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;background:linear-gradient(90deg,#0c3843,#124b58);color:#fff;border-radius:14px;padding:12px 16px;margin:4px 0 14px;box-shadow:0 4px 14px rgba(12,56,67,.18);}
+  .cb-big-h{display:flex;flex-direction:column;gap:2px;min-width:170px;}
+  .cb-big-h b{font-size:15px;color:#fdc440;}
+  .cb-big-h small{font-size:12px;color:#cfe3ea;}
+  .cb-opts{display:flex;gap:10px;flex:1;flex-wrap:wrap;}
+  .cb-opt{flex:1 1 200px;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;cursor:pointer;background:rgba(255,255,255,.07);border:2px solid rgba(139,186,222,.45);color:#fff;border-radius:12px;padding:9px 14px;transition:background .15s,border-color .15s;}
+  .cb-opt:hover{background:rgba(255,255,255,.13);border-color:#8bbade;}
+  .cb-opt .rd{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #8bbade;display:grid;place-items:center;}
+  .cb-opt .nm{display:flex;flex-direction:column;line-height:1.25;}
+  .cb-opt .nm b{font-size:16px;}
+  .cb-opt .nm small{font-size:12px;color:#cfe3ea;}
+  .cb-opt .tot{margin-left:auto;text-align:right;font-size:12px;color:#cfe3ea;white-space:nowrap;}
+  .cb-opt .tot b{display:block;font-size:17px;color:#fff;font-variant-numeric:tabular-nums;}
+  .cb-opt.on{background:#fdc440;border-color:#fdc440;color:#0c3843;box-shadow:0 3px 10px rgba(253,196,64,.35);}
+  .cb-opt.on .rd{border-color:#0c3843;}
+  .cb-opt.on .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:#ff6a05;}
+  .cb-opt.on .nm small,.cb-opt.on .tot{color:#5a4200;}
+  .cb-opt.on .tot b{color:#0c3843;}
+  .cb-opt:focus-visible{outline:3px solid #ff6a05;outline-offset:2px;}
+  .cb-big-note{font-size:12px;color:#cfe3ea;flex-basis:100%;}
+  .cb-big-note b{color:#fdc440;}
+  @media (max-width:640px){ .cb-opt{flex-basis:100%;} .cb-big{padding:12px;} }
+  #view-exec > .section-title > span:first-child{flex-wrap:wrap;white-space:nowrap;}
   /* ===== หน้านำเข้าข้อมูลแบบแท็บ ===== */
   .imp-head{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:stretch;justify-content:space-between;margin-bottom:12px;}
   .imp-title{display:flex;flex-direction:column;justify-content:center;gap:3px;}
@@ -1643,7 +1672,7 @@
     </section>
 
     <section class="imp-panel" data-panel="area" role="tabpanel">
-    <div class="section-title" id="areaFormTitle">✏️ พื้นที่คลัง + ถนน แต่ละโรง (กรอกได้เลย) <span class="tag">จริง Tons. = 100% ของโรง · ถนนอยู่นอก 100% ใช้เมื่อสต็อกเกิน 100% ("วางบนถนน") · บันทึกลงฐานข้อมูลทันที</span></div>
+    <div class="section-title" id="areaFormTitle">✏️ พื้นที่คลัง + ถนน แต่ละโรง (กรอกได้เลย) <span class="tag">ความจุ 100% = จัดเก็บ 35% หรือ 40% (เลือกที่หน้าสรุปผล) · ถนนอยู่นอก 100% ใช้เมื่อสต็อกเกิน 100% ("วางบนถนน") · บันทึกลงฐานข้อมูลทันที</span></div>
     <div class="road-cfg">
       <div class="road-cfg-head">
         <div class="road-cfg-meta" id="roadCfgMeta">กรอกตัวเลขในตารางได้เลย แล้วกด "บันทึก"</div>
@@ -1655,10 +1684,10 @@
       <div class="history-table-wrap">
         <table class="data-table road-table">
           <thead>
-            <tr><th rowspan="2">โรง</th><th colspan="5" class="grp-h">พื้นที่คลัง (เหมือนไฟล์ Area)</th><th colspan="2" class="grp-h road">ถนน (นอก 100%)</th><th rowspan="2">Stock ล่าสุด · วางบนถนน</th><th rowspan="2">หมายเหตุถนน</th><th rowspan="2">แก้ล่าสุด</th><th rowspan="2"></th></tr>
-            <tr><th class="cell-num">ตรม. 100%</th><th class="cell-num">Tons. 100%</th><th class="cell-num">จริง Tons.</th><th class="cell-num" title="เว้นว่าง = Tons. 100% × 35%">จัดเก็บ 35% (ตัน)</th><th class="cell-num" title="เว้นว่าง = Tons. 100% × 40%">จัดเก็บ 40% (ตัน)</th><th class="cell-num sep">ตรม.</th><th class="cell-num">ตัน</th></tr>
+            <tr><th rowspan="2">โรง</th><th colspan="4" class="grp-h">พื้นที่คลัง (เหมือนไฟล์ Area)</th><th colspan="2" class="grp-h road">ถนน (นอก 100%)</th><th rowspan="2">Stock ล่าสุด · วางบนถนน</th><th rowspan="2">หมายเหตุถนน</th><th rowspan="2">แก้ล่าสุด</th><th rowspan="2"></th></tr>
+            <tr><th class="cell-num">ตรม. 100%</th><th class="cell-num">Tons. 100%</th><th class="cell-num" title="เว้นว่าง = Tons. 100% × 35%">จัดเก็บ 35% (ตัน)</th><th class="cell-num" title="เว้นว่าง = Tons. 100% × 40%">จัดเก็บ 40% (ตัน)</th><th class="cell-num sep">ตรม.</th><th class="cell-num">ตัน</th></tr>
           </thead>
-          <tbody id="roadCfgTbody"><tr><td colspan="12"><div class="empty-state">กำลังโหลด...</div></td></tr></tbody>
+          <tbody id="roadCfgTbody"><tr><td colspan="11"><div class="empty-state">กำลังโหลด...</div></td></tr></tbody>
           <tfoot id="roadCfgTfoot"></tfoot>
         </table>
       </div>
@@ -1824,8 +1853,9 @@
   <div id="view-exec" class="route-view">
     <div class="section-title" style="justify-content:space-between;">
       <span style="display:flex;align-items:center;gap:9px;">📊 สรุปผล <span class="tag">ภาพรวมพื้นที่ · แยกคลังสินค้า · แยกกลุ่มสินค้า · กลุ่มย่อย</span></span>
-      <span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><span class="cap-basis-slot"></span><button type="button" class="btn btn-primary btn-sm" id="btnExportExec">📸 Export รูป</button><button type="button" class="btn btn-outline btn-sm" id="btnRefreshExec">↻ รีเฟรช</button></span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><button type="button" class="btn btn-primary btn-sm" id="btnExportExec">📸 Export รูป</button><button type="button" class="btn btn-outline btn-sm" id="btnRefreshExec">↻ รีเฟรช</button></span>
     </div>
+    <div class="cap-basis-slot big" id="exCapBasis"></div>
     <div class="plan-meta" id="exMeta">กำลังโหลด...</div>
     <!-- ลำดับหัวข้อตามที่ผู้ใช้กำหนด (5 พ.ย. 2569) -->
     <div class="ex-sec"><span class="ex-no">1</span>ภาพรวมพื้นที่จัดเก็บสินค้า <small>สีหลอดพลังทุกหัวข้อ: ฟ้า 0–80% · เหลือง 81–90% · ส้ม 91–100% · แดง เกิน 100%</small></div>
@@ -2167,20 +2197,19 @@ function mergeLocationRows(rows){
   return Object.values(merged);
 }
 /* ===== ฐานความจุที่ใช้แสดงผล (ผู้ใช้ขอ 25 ธ.ค. 2569) =====
-   เลือกได้ 3 แบบ: จริง (คอลัมน์ "พื้นที่จัดเก็บจริง Tons.") · 35% · 40% (กรอกในหน้า นำเข้าข้อมูล)
+   เลือกได้ 2 แบบ: พื้นที่จัดเก็บ 35% · 40% (กรอกในหน้า นำเข้าข้อมูล) — ผู้ใช้สั่งตัด "จริง" ออก 29 ธ.ค. 2569 · ค่าเริ่มต้น = 35%
    ถ้ายังไม่ได้กรอก 35% / 40% ของโรงไหน ใช้ Tons. 100% × 35% / 40% แทน (คำนวณ)
    เก็บการเลือกไว้ในเครื่อง (localStorage) — ทุกหน้าที่ใช้ความจุอ่านผ่าน fetchCapacityRows() ค่าจึงตรงกันทุกหน้า */
 const CAP_BASIS = {
-  real: { label: 'จริง (Area)', short: 'Area', col: 'actual_capacity_tons' },
-  p35:  { label: 'จัดเก็บ 35%', short: 'Area 35%', col: 'storage_capacity_tons_35', ratio: 0.35 },
-  p40:  { label: 'จัดเก็บ 40%', short: 'Area 40%', col: 'storage_capacity_tons_40', ratio: 0.40 },
+  p35:  { label: 'พื้นที่จัดเก็บ 35%', pct: '35%', short: 'Area 35%', col: 'storage_capacity_tons_35', ratio: 0.35 },
+  p40:  { label: 'พื้นที่จัดเก็บ 40%', pct: '40%', short: 'Area 40%', col: 'storage_capacity_tons_40', ratio: 0.40 },
 };
-function capBasis(){ try { const v = localStorage.getItem('wh2_cap_basis'); return CAP_BASIS[v] ? v : 'real'; } catch (e) { return 'real'; } }
+const CAP_BASIS_DEFAULT = 'p35';   // เครื่องที่เคยเลือก "จริง" (real) ไว้ → กลับมาเป็น 35% อัตโนมัติ
+function capBasis(){ try { const v = localStorage.getItem('wh2_cap_basis'); return CAP_BASIS[v] ? v : CAP_BASIS_DEFAULT; } catch (e) { return CAP_BASIS_DEFAULT; } }
 function capBasisShort(){ return CAP_BASIS[capBasis()].short; }
 // ค่าความจุของแถว (locations / v_location_capacity) ตามฐานที่เลือก · คืน { v, auto } (auto = คำนวณจาก Tons. 100%)
 function capOfBasis(row, basis = capBasis()){
-  const B = CAP_BASIS[basis] || CAP_BASIS.real;
-  if (!B.ratio) return { v: Number(row.actual_capacity_tons) || 0, auto: false };
+  const B = CAP_BASIS[basis] || CAP_BASIS[CAP_BASIS_DEFAULT];
   const typed = row[B.col];
   if (typed !== null && typed !== undefined && typed !== '' && Number.isFinite(Number(typed))) return { v: Number(typed), auto: false };
   return { v: (Number(row.storage_capacity_tons_100) || 0) * B.ratio, auto: true };
@@ -2193,18 +2222,47 @@ async function fetchCapacityRows(){
   const data = (res.data || []).map(r => { const c = capOfBasis(r).v; return { ...r, real_capacity_tons: Number(r.actual_capacity_tons) || 0, actual_capacity_tons: c, file_capacity_tons: c }; });
   return { data, error: null };
 }
+// ปุ่มเล็ก (หัวหน้าแดชบอร์ด/แนวโน้ม/Planning): "ความจุ 100% = [35%][40%]"
 function capBasisSelectHtml(){
   const b = capBasis();
-  return `<label class="cap-basis" title="เลือกว่าจะใช้ความจุแบบไหนเป็น 100% (มีผลทุกหน้า)"><span>ความจุ 100% =</span><select class="cap-basis-sel">${Object.entries(CAP_BASIS).map(([k, B]) => `<option value="${k}"${k === b ? ' selected' : ''}>${B.label}</option>`).join('')}</select></label>`;
+  return `<span class="cap-basis" title="เลือกว่าจะใช้พื้นที่จัดเก็บกี่ % เป็นความจุ 100% (มีผลทุกหน้า)"><span>ความจุ 100% =</span><span class="cap-seg" role="radiogroup" aria-label="ความจุ 100% คิดจาก">${Object.entries(CAP_BASIS).map(([k, B]) =>
+    `<button type="button" role="radio" data-basis="${k}" class="${k === b ? 'on' : ''}" aria-checked="${k === b}">${B.pct}</button>`).join('')}</span></span>`;
+}
+// แถบใหญ่ (หน้าสรุปผล): 2 ปุ่มการ์ด บอกยอดความจุรวมของแต่ละแบบ
+function capBasisBigHtml(){
+  const b = capBasis();
+  return `<div class="cb-big" role="radiogroup" aria-label="ความจุ 100% คิดจาก">
+    <div class="cb-big-h"><b>📐 ความจุ 100% คิดจาก</b><small>กดเลือก — มีผลทุกหน้าทันที</small></div>
+    <div class="cb-opts">${Object.entries(CAP_BASIS).map(([k, B]) =>
+      `<button type="button" role="radio" class="cb-opt${k === b ? ' on' : ''}" data-basis="${k}" aria-checked="${k === b}"><i class="rd"></i><span class="nm"><b>${B.label}</b><small>ของพื้นที่ Tons. 100%</small></span><span class="tot">ความจุรวม<b data-cb-tot="${k}">—</b></span></button>`).join('')}</div>
+    <div class="cb-big-note" id="cbBigNote">ตอนนี้ใช้ <b>${CAP_BASIS[b].label}</b> เป็น 100% · ถนนอยู่นอก 100%</div>
+  </div>`;
+}
+// ใส่ยอดความจุรวมของแต่ละแบบลงแถบใหญ่ (เรียกหลังโหลดข้อมูลความจุ)
+function setCapBasisTotals(rows){
+  Object.keys(CAP_BASIS).forEach(k => {
+    const tot = (rows || []).reduce((a, r) => a + capOfBasis(r, k).v, 0);
+    document.querySelectorAll(`[data-cb-tot="${k}"]`).forEach(x => { x.textContent = `${fmtNum(tot, 2)} ตัน`; });
+  });
+}
+function setCapBasis(v){
+  if (!CAP_BASIS[v] || v === capBasis()) return;
+  try { localStorage.setItem('wh2_cap_basis', v); } catch (e) {}
+  document.querySelectorAll('[data-basis]').forEach(x => { const on = x.dataset.basis === v; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+  const n = el('cbBigNote'); if (n) n.innerHTML = `ตอนนี้ใช้ <b>${CAP_BASIS[v].label}</b> เป็น 100% · ถนนอยู่นอก 100%`;
+  toast(`ใช้ "${CAP_BASIS[v].label}" เป็นความจุ 100%`, 'success');
+  activatedRoute = null; handleRoute();          // โหลดหน้าที่เปิดอยู่ใหม่ด้วยฐานความจุใหม่
+  if (typeof RoadConfig !== 'undefined') RoadConfig.render();
 }
 function mountCapBasisControls(){
-  document.querySelectorAll('.cap-basis-slot').forEach(slot => { slot.innerHTML = capBasisSelectHtml(); });
-  document.querySelectorAll('.cap-basis-sel').forEach(sel => sel.addEventListener('change', () => {
-    try { localStorage.setItem('wh2_cap_basis', sel.value); } catch (e) {}
-    document.querySelectorAll('.cap-basis-sel').forEach(x => { x.value = sel.value; });
-    toast(`ใช้ความจุแบบ "${CAP_BASIS[sel.value].label}" เป็น 100%`, 'success');
-    activatedRoute = null; handleRoute();          // โหลดหน้าที่เปิดอยู่ใหม่ด้วยฐานความจุใหม่
-    if (typeof RoadConfig !== 'undefined') RoadConfig.render();
+  document.querySelectorAll('.cap-basis-slot').forEach(slot => { slot.innerHTML = slot.classList.contains('big') ? capBasisBigHtml() : capBasisSelectHtml(); });
+  document.querySelectorAll('.cap-basis-slot [data-basis]').forEach(btn => btn.addEventListener('click', () => setCapBasis(btn.dataset.basis)));
+  // ลูกศรซ้าย/ขวา สลับได้ (radiogroup)
+  document.querySelectorAll('.cap-basis-slot [role="radiogroup"]').forEach(g => g.addEventListener('keydown', (e) => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+    e.preventDefault(); const ks = Object.keys(CAP_BASIS), i = ks.indexOf(capBasis());
+    const nx = ks[(i + (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? ks.length - 1 : 1)) % ks.length];
+    setCapBasis(nx); const b = g.querySelector(`[data-basis="${nx}"]`); if (b) b.focus();
   }));
 }
 // ผู้ใช้กำหนด 24 ธ.ค. 2569 (รอบ 2): พื้นที่ใน Area = 100% · ถนนอยู่นอก 100% → ความจุ/% ใช้พื้นที่ คิดจาก Area เท่านั้น
@@ -4006,28 +4064,31 @@ const RoadConfig = (() => {
   const r2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
   const r3 = (n) => Math.round((Number(n) || 0) * 1000) / 1000;
   const parseIn = (v) => { const t = String(v ?? '').replace(/,/g, '').trim(); if (t === '') return 0; const n = Number(t); return Number.isFinite(n) && n >= 0 ? n : NaN; };
-  const NUM_F = ['sqm100', 't100', 'fileCap', 't35', 't40', 'area', 'tons'];
-  const AREA_F = ['sqm100', 't100', 'fileCap', 't35', 't40'], ROAD_F = ['area', 'tons'];
+  // ผู้ใช้สั่งตัด "จริง Tons." ออก (29 ธ.ค. 2569) → actual_capacity_tons ในฐานข้อมูล = ค่าจัดเก็บ 35% (กรอก หรือ Tons.100% × 35%)
+  const NUM_F = ['sqm100', 't100', 't35', 't40', 'area', 'tons'];
+  const AREA_F = ['sqm100', 't100', 't35', 't40'], ROAD_F = ['area', 'tons'];
   const OPT_F = ['t35', 't40'];   // เว้นว่างได้ (null) = ใช้ Tons. 100% × 35% / 40% แทน
   const bad = (v) => Number.isNaN(v);
   const parseOpt = (v) => { const t = String(v ?? '').replace(/,/g, '').trim(); if (t === '') return null; const n = Number(t); return Number.isFinite(n) && n >= 0 ? n : NaN; };
   const same = (a, b) => (a === null || a === undefined) ? (b === null || b === undefined) : (b !== null && b !== undefined && r2(a) === r2(b));
   // ความจุ 100% ของแถวตามฐานที่เลือก (ใช้คิดสถานะในตาราง ให้ตรงกับหน้าอื่น)
-  const basisCap = (r) => capOfBasis({ actual_capacity_tons: bad(r.fileCap) ? 0 : r.fileCap, storage_capacity_tons_100: bad(r.t100) ? 0 : r.t100,
-                                        storage_capacity_tons_35: bad(r.t35) ? null : r.t35, storage_capacity_tons_40: bad(r.t40) ? null : r.t40 }).v;
-  const density = (r) => r.sqm100 > 0 && !bad(r.sqm100) && !bad(r.fileCap) ? r.fileCap / r.sqm100 : 0;   // ตัน/ตรม. (จริง Tons. ÷ ตรม. 100%)
+  const basisCap = (r, k) => capOfBasis({ storage_capacity_tons_100: bad(r.t100) ? 0 : r.t100,
+                                        storage_capacity_tons_35: bad(r.t35) ? null : r.t35, storage_capacity_tons_40: bad(r.t40) ? null : r.t40 }, k).v;
+  const cap35 = (r) => basisCap(r, 'p35');
+  // ตัน/ตรม. ใช้คำนวณตันถนนจาก ตรม. = จัดเก็บ 35% ÷ ตรม. 100% (คงที่ ไม่เปลี่ยนตามปุ่ม 35/40 — ตันถนนที่บันทึกไว้จึงไม่ขยับ)
+  const density = (r) => r.sqm100 > 0 && !bad(r.sqm100) ? cap35(r) / r.sqm100 : 0;
 
   async function load(){
     const tbody = el('roadCfgTbody'); if (!tbody) return;
     mount();
-    tbody.innerHTML = '<tr><td colspan="12"><div class="empty-state">กำลังโหลด...</div></td></tr>';
+    tbody.innerHTML = '<tr><td colspan="11"><div class="empty-state">กำลังโหลด...</div></td></tr>';
     const [capRes, roadRes, dRes] = await Promise.all([
       sb.from('locations').select('location_code,storage_area_sqm_100,storage_capacity_tons_100,actual_capacity_tons,storage_capacity_tons_35,storage_capacity_tons_40,imported_at').order('location_code'),
       sb.from('location_roads').select('location_code,road_area_sqm,road_capacity_tons,note,updated_by,updated_at'),
       sb.from('v_stock_daily').select('date_key').order('date_key', { ascending: false }).limit(1),
     ]);
     if (capRes.error || roadRes.error){
-      tbody.innerHTML = `<tr><td colspan="12"><div class="empty-state">โหลดข้อมูลพื้นที่คลังไม่สำเร็จ: ${escapeHtml(friendlyDbError(capRes.error || roadRes.error))}</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="11"><div class="empty-state">โหลดข้อมูลพื้นที่คลังไม่สำเร็จ: ${escapeHtml(friendlyDbError(capRes.error || roadRes.error))}</div></td></tr>`;
       return;
     }
     latestDate = (dRes.data || [])[0]?.date_key || null;
@@ -4067,7 +4128,7 @@ const RoadConfig = (() => {
     if (!r.loc || !String(r.loc).trim()) e.push('ใส่ชื่อโรง');
     else if (rows.filter(x => (x.loc || '').trim().toLowerCase() === r.loc.trim().toLowerCase()).length > 1) e.push('ชื่อโรงซ้ำ');
     if (NUM_F.some(f => bad(r[f]))) e.push('ตัวเลขต้อง ≥ 0');
-    if (areaDirty(r) && !bad(r.fileCap) && !(r.fileCap > 0)) e.push('ใส่ "จริง Tons." (100%)');
+    if (areaDirty(r) && !bad(r.t100) && !bad(r.t35) && !(cap35(r) > 0)) e.push('ใส่ Tons. 100% หรือ จัดเก็บ 35%');
     return e;
   };
   // สถานะคิดรวมตามพื้นที่ที่แสดงผล (Fac B + Fac E = Fac B+E) ให้ตรงกับแดชบอร์ด/สรุปผล
@@ -4081,7 +4142,7 @@ const RoadConfig = (() => {
     const R = groupSplit(r.disp), usedT = m.reduce((a, x) => a + x.used, 0);
     const pct = R.fileCap > 0 ? usedT / R.fileCap * 100 : null;
     const pre = `Stock <b>${fmtNum(usedT, 2)}</b> t${pct !== null ? ` = <b>${pct.toFixed(1)}%</b> ของ ${escapeHtml(capBasisShort())}` : ''}${grp ? `<span class="grp">รวม ${escapeHtml(r.disp)}</span>` : ''}`;
-    if (!(R.fileCap > 0)) return `${pre}<br/><span class="over">⚠ ยังไม่มีพื้นที่ (จริง Tons.)</span>`;
+    if (!(R.fileCap > 0)) return `${pre}<br/><span class="over">⚠ ยังไม่มีพื้นที่ (Tons. 100% / 35% / 40%)</span>`;
     if (!R.eating) return `${pre}<br/><span>✓ ไม่เกิน 100% — ไม่แสดงถนน</span>`;
     if (!R.hasRoad) return `${pre}<br/><span class="over">⛔ เกิน 100% อยู่ ${fmtNum(R.onRoad, 2)} t — ยังไม่ได้ใส่ถนน</span>`;
     if (R.overTotal > 0.005) return `${pre}<br/><span class="over">⛔ วางบนถนนเต็ม ${fmtNum(R.roadCap, 2)} t · ล้นถนนอีก ${fmtNum(R.overTotal, 2)} t</span>`;
@@ -4095,31 +4156,30 @@ const RoadConfig = (() => {
   };
   const densText = (r) => density(r) > 0 ? `${density(r).toFixed(3)} ตัน/ตรม.` : '';
   function autoHtml(r, i, can){
-    if (density(r) <= 0) return 'ใส่ ตรม. 100% + จริง Tons. ก่อน หรือพิมพ์ตันเอง';
+    if (density(r) <= 0) return 'ใส่ ตรม. 100% + Tons. ก่อน หรือพิมพ์ตันเอง';
     if (r.manualTons && !bad(r.area)) return `พิมพ์เอง · <button type="button" data-auto="${i}" ${can ? '' : 'disabled'}>ใช้ค่าคำนวณ ${fmtNum(r2(r.area * density(r)), 2)}</button>`;
     return 'คำนวณจาก ตรม.';
   }
   function render(){
     const tbody = el('roadCfgTbody'); if (!tbody || !loaded) return;
     const can = Auth.isSignedIn() && !saving;
-    if (!rows.length) tbody.innerHTML = '<tr><td colspan="12"><div class="empty-state">ยังไม่มีพื้นที่คลัง — กด "+ เพิ่มโรง" เพื่อกรอก หรือนำเข้าไฟล์ Area</div></td></tr>';
+    if (!rows.length) tbody.innerHTML = '<tr><td colspan="11"><div class="empty-state">ยังไม่มีพื้นที่คลัง — กด "+ เพิ่มโรง" เพื่อกรอก หรือนำเข้าไฟล์ Area</div></td></tr>';
     else tbody.innerHTML = rows.map((r, i) => `<tr data-i="${i}" class="${r.isNew ? 'is-new' : ''}">
         <td>${r.isNew ? `<input class="road-in code${(r.loc || '') ? ' changed' : ' invalid'}" data-f="loc" maxlength="30" value="${escapeHtml(r.loc || '')}" placeholder="เช่น Fac 21" ${can && !r.fromStock ? '' : 'disabled'} aria-label="ชื่อโรงใหม่"><span class="grp">${r.fromStock ? 'มีสต็อกแต่ยังไม่มีพื้นที่' : 'โรงใหม่'}</span>`
                          : `<b>${escapeHtml(r.loc)}</b>${r.disp !== r.loc ? `<span class="grp">แสดงผลเป็น ${escapeHtml(r.disp)}</span>` : ''}`}</td>
         <td class="cell-num">${numIn(r, 'sqm100', can, 'พื้นที่ ตรม. 100%')}</td>
         <td class="cell-num">${numIn(r, 't100', can, 'พื้นที่ Tons. 100%')}</td>
-        <td class="cell-num">${numIn(r, 'fileCap', can, 'พื้นที่จัดเก็บจริง Tons.')}<span class="road-auto dens">${densText(r)}</span></td>
         <td class="cell-num">${numIn(r, 't35', can, 'พื้นที่จัดเก็บ 35% (ตัน)')}</td>
         <td class="cell-num">${numIn(r, 't40', can, 'พื้นที่จัดเก็บ 40% (ตัน)')}</td>
         <td class="cell-num sep">${numIn(r, 'area', can, 'ถนน ตรม.')}</td>
-        <td class="cell-num">${numIn(r, 'tons', can, 'ถนน ตัน')}<span class="road-auto">${autoHtml(r, i, can)}</span></td>
+        <td class="cell-num">${numIn(r, 'tons', can, 'ถนน ตัน')}<span class="road-auto">${autoHtml(r, i, can)}</span><span class="road-auto dens">${densText(r)}</span></td>
         <td class="road-status">${statusHtml(r)}</td>
         <td><input class="road-in note${(r.note || '') !== (r.orig.note || '') ? ' changed' : ''}" data-f="note" maxlength="200" value="${escapeHtml(r.note || '')}" placeholder="เช่น ถนนกลาง 2 เส้น" ${can ? '' : 'disabled'} aria-label="หมายเหตุ ${escapeHtml(r.loc || '')}"></td>
         <td class="cell-muted" style="font-size:12px;">${r.at ? `ถนน: ${escapeHtml(r.by || '—')}<br/>${escapeHtml(fmtDateTime(r.at))}` : '—'}</td>
         <td class="road-err">${isDirty(r) ? escapeHtml(rowErrors(r).join(' · ')) : ''}</td>
       </tr>`).join('');
     renderFoot();
-    el('roadCfgMeta').innerHTML = `กรอกตัวเลขในตารางได้เลย แล้วกด "บันทึก" · ตอนนี้ใช้ <b>${escapeHtml(CAP_BASIS[capBasis()].label)}</b> เป็น 100% (เปลี่ยนได้ที่ "ความจุ 100% =" หน้าสรุปผล/แดชบอร์ด) · 35% / 40% เว้นว่างได้ = Tons. 100% × 35% / 40% · ถนนอยู่นอก 100%`
+    el('roadCfgMeta').innerHTML = `กรอกตัวเลขในตารางได้เลย แล้วกด "บันทึก" · ตอนนี้ใช้ <b>${escapeHtml(CAP_BASIS[capBasis()].label)}</b> เป็น 100% (สลับ 35% / 40% ได้ที่หน้าสรุปผล) · 35% / 40% เว้นว่างได้ = Tons. 100% × 35% / 40% · ถนนอยู่นอก 100%`
       + (latestDate ? ` · Stock ณ ${escapeHtml(fmtDateKey(latestDate))}` : '') + (Auth.isSignedIn() ? '' : ' · <b>🔒 ใส่รหัสพนักงานด้านบนก่อนจึงจะแก้ไขได้</b>');
     syncButtons();
   }
@@ -4129,7 +4189,7 @@ const RoadConfig = (() => {
     const eatT = disps.reduce((a, R) => a + R.roadUsed, 0), nEat = disps.length, eatCap = disps.reduce((a, R) => a + R.roadCap, 0);
     const badge = el('impBadgeArea');
     if (badge){ badge.textContent = nEat ? `${nEat} โรงเกิน 100%` : `${rows.length} โรง`; badge.classList.toggle('bad', !!nEat); }
-    el('roadCfgTfoot').innerHTML = `<tr><td>รวม ${rows.length} โรง</td><td class="cell-num">${fmtNum(sum('sqm100'), 2)}</td><td class="cell-num">${fmtNum(sum('t100'), 2)}</td><td class="cell-num">${fmtNum(sum('fileCap'), 2)}</td><td class="cell-num">${fmtNum(rows.reduce((a, r) => a + (r.t35 === null || bad(r.t35) ? (bad(r.t100) ? 0 : r.t100 * 0.35) : r.t35), 0), 2)}</td><td class="cell-num">${fmtNum(rows.reduce((a, r) => a + (r.t40 === null || bad(r.t40) ? (bad(r.t100) ? 0 : r.t100 * 0.40) : r.t40), 0), 2)}</td><td class="cell-num sep">${fmtNum(sum('area'), 2)}</td><td class="cell-num">${fmtNum(sum('tons'), 2)}</td>
+    el('roadCfgTfoot').innerHTML = `<tr><td>รวม ${rows.length} โรง</td><td class="cell-num">${fmtNum(sum('sqm100'), 2)}</td><td class="cell-num">${fmtNum(sum('t100'), 2)}</td><td class="cell-num">${fmtNum(rows.reduce((a, r) => a + (r.t35 === null || bad(r.t35) ? (bad(r.t100) ? 0 : r.t100 * 0.35) : r.t35), 0), 2)}</td><td class="cell-num">${fmtNum(rows.reduce((a, r) => a + (r.t40 === null || bad(r.t40) ? (bad(r.t100) ? 0 : r.t100 * 0.40) : r.t40), 0), 2)}</td><td class="cell-num sep">${fmtNum(sum('area'), 2)}</td><td class="cell-num">${fmtNum(sum('tons'), 2)}</td>
       <td class="road-status">${!nEat ? '✓ ไม่มีโรงที่เกิน 100%' : eatCap > 0 ? `🚧 ${nEat} โรงเกิน 100% · วางบนถนน ${fmtNum(eatT, 2)} / ${fmtNum(eatCap, 2)} t (${(eatT / eatCap * 100).toFixed(1)}%)` : `⛔ ${nEat} โรงเกิน 100% — ใส่พื้นที่ถนนเพื่อดูว่าวางบนถนนไปเท่าไร`}</td><td colspan="3"></td></tr>`;
   }
   function syncButtons(){
@@ -4150,7 +4210,7 @@ const RoadConfig = (() => {
       r[f] = OPT_F.includes(f) ? parseOpt(inp.value) : parseIn(inp.value);
       if (f === 'tons') r.manualTons = true;
       // พื้นที่ถนน (ตรม.) หรือ ตัน/ตรม. ของโรงเปลี่ยน → คำนวณตันถนนใหม่ (ถ้าไม่ได้พิมพ์ตันเอง)
-      if ((f === 'area' || f === 'sqm100' || f === 'fileCap') && !r.manualTons && !bad(r.area) && density(r) > 0) r.tons = r2(r.area * density(r));
+      if ((f === 'area' || f === 'sqm100' || f === 't100' || f === 't35' || f === 't40') && !r.manualTons && !bad(r.area) && density(r) > 0) r.tons = r2(r.area * density(r));
     }
     // ไม่ render ทั้งตาราง (กันช่องที่ผู้ใช้เพิ่งคลิกหลุดโฟกัส) — อัปเดตแถวในกลุ่มเดียวกัน + แถวรวม
     el('roadCfgTbody').querySelectorAll('tr[data-i]').forEach(t => { const x = rows[+t.dataset.i]; if (x && (x === r || x.disp === r.disp)) updateRowLive(t, x); });
@@ -4176,16 +4236,16 @@ const RoadConfig = (() => {
     if (!changed.length) return;
     const errRow = changed.find(r => rowErrors(r).length);
     if (errRow){ toast(`${errRow.loc || 'โรงใหม่'}: ${rowErrors(errRow).join(' · ')}`, 'error'); return; }
-    const big = changed.filter(r => r.fileCap > 0 && r.tons > r.fileCap);
+    const big = changed.filter(r => basisCap(r) > 0 && r.tons > basisCap(r));
     if (big.length && !confirm(`ถนนของ ${big.map(r => r.loc).join(', ')} มากกว่าพื้นที่จัดเก็บของโรงเอง — ยืนยันบันทึก?`)) return;
     const areaRows = changed.filter(areaDirty), roadRows = changed.filter(r => roadDirty(r));
-    const shrink = areaRows.filter(r => !r.isNew && r.fileCap < r.orig.fileCap * 0.5);
-    if (shrink.length && !confirm(`พื้นที่ "จริง Tons." ของ ${shrink.map(r => `${r.loc} (${fmtNum(r.orig.fileCap, 2)} → ${fmtNum(r.fileCap, 2)})`).join(', ')} ลดลงเกินครึ่ง — ยืนยันบันทึก?`)) return;
+    const shrink = areaRows.filter(r => !r.isNew && cap35(r) < cap35(r.orig) * 0.5);
+    if (shrink.length && !confirm(`พื้นที่จัดเก็บ 35% ของ ${shrink.map(r => `${r.loc} (${fmtNum(cap35(r.orig), 2)} → ${fmtNum(cap35(r), 2)})`).join(', ')} ลดลงเกินครึ่ง — ยืนยันบันทึก?`)) return;
     saving = true; render();
     const now = new Date().toISOString();
     try {
       if (areaRows.length){
-        const payload = areaRows.map(r => ({ location_code: r.loc.trim(), storage_area_sqm_100: r3(r.sqm100), storage_capacity_tons_100: r3(r.t100), actual_capacity_tons: r3(r.fileCap),
+        const payload = areaRows.map(r => ({ location_code: r.loc.trim(), storage_area_sqm_100: r3(r.sqm100), storage_capacity_tons_100: r3(r.t100), actual_capacity_tons: r3(cap35(r)),
           storage_capacity_tons_35: r.t35 === null ? null : r3(r.t35), storage_capacity_tons_40: r.t40 === null ? null : r3(r.t40), imported_at: now }));
         const { error } = await sb.from('locations').upsert(payload, { onConflict: 'location_code' });
         if (error) throw error;
@@ -6685,6 +6745,7 @@ const ExecPage = (() => {
       const slocRes = await sb.rpc('summary_sloc_ptype');   // ราย Sloc × Product Type (ใช้ทั้งข้อ 3 และ 4)
       if (capRes.error) throw capRes.error;
       if (locRes.error) throw locRes.error;
+      setCapBasisTotals(capRes.data);
       // โรง (รวม Fac B+E)
       const facs = {};
       const fac = (loc) => (facs[loc] = facs[loc] || { loc, cap: 0, file: 0, road: 0, used: 0, groups: {} });
@@ -6800,8 +6861,8 @@ const ExecPage = (() => {
     //   ปริมาณสินค้าปัจจุบัน (% ของ Area + ตัน) · Capacity = Area + ถนน (% ของ Area) · หลอดแบ่งช่วง + ลูกศร ▼100% / ▲จัดเก็บ
     //   รายการ 3 แถวเสมอ (การ์ดสูงเท่ากัน): ใช้ไป/ในพื้นที่ · ว่าง/บนถนน · ว่างบนถนน/ล้นเกินถนน
     el('exFacs').innerHTML = [...F].sort((a, b) => b.pct - a.pct).map(f => facCard(f)).join('');
-    el('exNote').innerHTML = '<b>ที่มาของตัวเลข</b><br/>• พื้นที่ทั้งหมด = ผลรวมความจุจริงของทุกโรง · พื้นที่ใช้ไป = Stock ณ วันที่ข้อมูลล่าสุด · คงเหลือ = ทั้งหมด − ใช้ไป (โรงที่เกินพิกัดทำให้ยอดรวมคงเหลือลดลงด้วย)<br/>'
-      + '• ความจุ = ค่า "พื้นที่จัดเก็บจริง Tons." จากไฟล์ Area ที่นำเข้า · ความจุของกลุ่มสินค้า = ผลรวมความจุทั้งโรงของโรงที่กลุ่มนั้นเป็นสินค้าหลัก (น้ำหนักมากสุดในโรง) — 1 โรงนับให้กลุ่มเดียว ไม่นับซ้ำ<br/>'
+    el('exNote').innerHTML = '<b>ที่มาของตัวเลข</b><br/>• พื้นที่ทั้งหมด = ผลรวมความจุ 100% ของทุกโรง · พื้นที่ใช้ไป = Stock ณ วันที่ข้อมูลล่าสุด · คงเหลือ = ทั้งหมด − ใช้ไป (โรงที่เกินพิกัดทำให้ยอดรวมคงเหลือลดลงด้วย)<br/>'
+      + '• ความจุ 100% = ' + escapeHtml(CAP_BASIS[capBasis()].label) + ' ของแต่ละโรง (กรอกในหน้านำเข้าข้อมูล แท็บ 2 · โรงที่เว้นว่าง = Tons. 100% × ' + CAP_BASIS[capBasis()].pct + ') · ถนนอยู่นอก 100% · ความจุของกลุ่มสินค้า = ผลรวมความจุทั้งโรงของโรงที่กลุ่มนั้นเป็นสินค้าหลัก (น้ำหนักมากสุดในโรง) — 1 โรงนับให้กลุ่มเดียว ไม่นับซ้ำ<br/>'
       + '• หน่วย: ตัน ทศนิยม 2 ตำแหน่ง · % ทศนิยม 1 ตำแหน่ง · เกณฑ์กลุ่มสินค้าเดียวกับการ์ดกลุ่มสินค้าในหน้าแดชบอร์ด';
   }
   let baseDate = null;
@@ -6859,7 +6920,7 @@ const ExecPage = (() => {
       const w = target.scrollWidth, h = target.scrollHeight;
       const scale = Math.max(0.5, Math.min(2, SNAPSHOT_MAX_SIDE / h, SNAPSHOT_MAX_SIDE / w, Math.sqrt(SNAPSHOT_MAX_PIXELS / (w * h))));
       const canvas = await html2canvas(target, { scale, backgroundColor: '#f3f6f7', useCORS: true,
-        ignoreElements: (node) => node.id === 'btnExportExec' || node.id === 'btnRefreshExec',
+        ignoreElements: (node) => node.id === 'btnExportExec' || node.id === 'btnRefreshExec' || node.id === 'exCapBasis',   // ไม่เอาแถบปุ่มเลือก 35/40 ลงรูป (ในรูปมีป้าย "Area 35% = 100%" อยู่แล้ว)
         onclone: (doc) => {
           const v = doc.getElementById('view-exec');
           if (v){ v.style.animation = 'none'; v.style.opacity = '1'; }   // ไม่ให้ติดเอฟเฟกต์ fade-in (ภาพซีด)
